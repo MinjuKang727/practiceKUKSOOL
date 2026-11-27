@@ -292,7 +292,7 @@
             <!-- ================================================================= -->
             <div class="lg:col-span-6 space-y-6">
                 <!-- 1. 탭 전환형 통합 영상 프레임 -->
-                <section class="bg-slate-900 text-white rounded-2xl shadow-xl border-2 border-amber-500/50 overflow-hidden">
+                <section id="unifiedPlayerSection" class="bg-slate-900 text-white rounded-2xl shadow-xl border-2 border-amber-500/50 overflow-hidden scroll-mt-20">
                     
                     <!-- 상단 통합 탭 전환 바 -->
                     <div class="bg-slate-950 p-2 border-b border-slate-800 grid grid-cols-2 gap-2">
@@ -321,7 +321,7 @@
                             </div>
                         </div>
                         <span id="unifiedStatusPill" class="shrink-0 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
-                            1.0x · 반복
+                            1x · 반복
                         </span>
                     </div>
 
@@ -336,7 +336,7 @@
                             <div id="unifiedPlayerViewport" class="hidden w-full h-full transition-transform duration-200"></div>
                         </div>
 
-                        <!-- [공통 실시간 컨트롤 바] 배속 · 거울모드 · 구간반복 · 시작/종료 시간 -->
+                        <!-- [공통 실시간 컨트롤 바] 배속 버튼 · 거울모드 · 구간반복 · 시작/종료 시간 -->
                         <div class="bg-slate-950/95 p-3 rounded-xl border border-slate-800 space-y-2.5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div id="playlistNavGroup" class="hidden items-center gap-1.5">
@@ -356,15 +356,6 @@
                                 </div>
 
                                 <div class="flex items-center gap-1.5 ml-auto">
-                                    <select id="unifiedSpeedSelect" onchange="handleUnifiedSpeedChange(this.value)"
-                                            class="bg-slate-800 text-amber-300 text-xs font-extrabold rounded-lg px-2 py-1.5 border border-slate-700 focus:outline-none focus:border-amber-400 cursor-pointer">
-                                        <option value="0.5">0.5배속</option>
-                                        <option value="0.75">0.75배속</option>
-                                        <option value="1" selected>1.0배속</option>
-                                        <option value="1.25">1.25배속</option>
-                                        <option value="1.5">1.5배속</option>
-                                    </select>
-
                                     <button type="button" id="unifiedMirrorBtn" onclick="toggleUnifiedMirror()"
                                             class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition flex items-center gap-1">
                                         <i class="fa-solid fa-left-right"></i><span>거울모드</span>
@@ -373,6 +364,40 @@
                                     <button type="button" id="unifiedLoopBtn" onclick="toggleUnifiedLoop()"
                                             class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 text-xs font-extrabold transition flex items-center gap-1">
                                         <i class="fa-solid fa-repeat"></i><span>구간반복</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 배속 선택 버튼 (0.5x ~ 2x) -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                                <span class="text-xs text-slate-400 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-gauge-high text-amber-400"></i>
+                                    <span>배속 선택:</span>
+                                </span>
+                                <div id="unifiedSpeedButtons" class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" data-speed="0.5" onclick="handleUnifiedSpeedChange(0.5)"
+                                            class="unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                        0.5x
+                                    </button>
+                                    <button type="button" data-speed="1" onclick="handleUnifiedSpeedChange(1)"
+                                            class="unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-slate-950 border border-amber-400 shadow-sm transition cursor-pointer">
+                                        1x
+                                    </button>
+                                    <button type="button" data-speed="1.25" onclick="handleUnifiedSpeedChange(1.25)"
+                                            class="unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                        1.25x
+                                    </button>
+                                    <button type="button" data-speed="1.5" onclick="handleUnifiedSpeedChange(1.5)"
+                                            class="unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                        1.5x
+                                    </button>
+                                    <button type="button" data-speed="1.75" onclick="handleUnifiedSpeedChange(1.75)"
+                                            class="unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                        1.75x
+                                    </button>
+                                    <button type="button" data-speed="2" onclick="handleUnifiedSpeedChange(2)"
+                                            class="unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                        2x
                                     </button>
                                 </div>
                             </div>
@@ -457,16 +482,38 @@
                                            class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
                                 </div>
 
-                                <div class="grid grid-cols-3 gap-1.5 text-xs">
-                                    <select id="newTrackSpeedSelect"
-                                            class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-amber-300 font-bold focus:outline-none focus:border-amber-400">
-                                        <option value="0.5">0.5배속</option>
-                                        <option value="0.75">0.75배속</option>
-                                        <option value="1" selected>1.0배속</option>
-                                        <option value="1.25">1.25배속</option>
-                                        <option value="1.5">1.5배속</option>
-                                    </select>
+                                <!-- 새 항목 배속 선택 버튼 -->
+                                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-xs">
+                                    <span class="text-slate-400 text-[11px] font-semibold">배속:</span>
+                                    <div id="newTrackSpeedButtons" class="flex flex-wrap items-center gap-1">
+                                        <button type="button" data-speed="0.5" onclick="selectNewTrackSpeed(0.5)"
+                                                class="new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                            0.5x
+                                        </button>
+                                        <button type="button" data-speed="1" onclick="selectNewTrackSpeed(1)"
+                                                class="new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500 text-slate-950 border border-amber-400 transition cursor-pointer">
+                                            1x
+                                        </button>
+                                        <button type="button" data-speed="1.25" onclick="selectNewTrackSpeed(1.25)"
+                                                class="new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                            1.25x
+                                        </button>
+                                        <button type="button" data-speed="1.5" onclick="selectNewTrackSpeed(1.5)"
+                                                class="new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                            1.5x
+                                        </button>
+                                        <button type="button" data-speed="1.75" onclick="selectNewTrackSpeed(1.75)"
+                                                class="new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                            1.75x
+                                        </button>
+                                        <button type="button" data-speed="2" onclick="selectNewTrackSpeed(2)"
+                                                class="new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                                            2x
+                                        </button>
+                                    </div>
+                                </div>
 
+                                <div class="grid grid-cols-2 gap-1.5 text-xs">
                                     <label class="flex items-center justify-center gap-1.5 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 cursor-pointer select-none">
                                         <input type="checkbox" id="newTrackMirrorCheck" class="accent-amber-500">
                                         <span class="text-slate-200 font-semibold">거울모드</span>
@@ -528,6 +575,15 @@
     <footer class="py-6 text-center text-xs text-slate-400">
         <p>국술원 승급 심사 대비 무작위 동작 추첨 · 통합 탭 멀티플레이어</p>
     </footer>
+
+    <!-- 플로팅 TOP 버튼 -->
+    <button type="button" id="floatingTopBtn" onclick="scrollToTop()" title="맨 위로 이동" aria-label="맨 위로 이동"
+            class="fixed bottom-6 right-5 sm:right-7 z-40 w-12 h-12 rounded-full bg-slate-900 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border-2 border-amber-500/60 shadow-xl flex items-center justify-center transition-all duration-200 opacity-0 translate-y-4 pointer-events-none active:scale-95">
+        <span class="flex flex-col items-center leading-none">
+            <i class="fa-solid fa-arrow-up text-sm"></i>
+            <span class="text-[9px] font-black tracking-tighter mt-0.5">TOP</span>
+        </span>
+    </button>
 
     <!-- ===================================================================== -->
     <!-- 모달: 국술원 과목 및 세부 항목 관리 (추가/수정/삭제/JSON 백업) -->
@@ -639,6 +695,9 @@
         // ==========================================
         // 1. 기본 커리큘럼 및 사전 등록 데이터
         // ==========================================
+        const SPEED_OPTIONS = [0.5, 1, 1.25, 1.5, 1.75, 2];
+        let selectedNewTrackSpeed = 1;
+
         const DEFAULT_CURRICULUM = [
             {
                 id: 'CAT_NUNCHAKU',
@@ -666,9 +725,9 @@
                 id: 'CAT_SELF_DEFENSE',
                 name: '호신술',
                 items: [
-                    { id: 'SUB_SD_BASIC', name: '기본수', min: 1, max: 15, defaultCount: 15 },
-                    { id: 'SUB_SD_WRIST', name: '손목수', min: 1, max: 11, defaultCount: 11 },
-                    { id: 'SUB_SD_CLOTHING', name: '의복수', min: 1, max: 13, defaultCount: 13 }
+                    { id: 'SUB_SD_KI_BOHN_SOO', name: '기본수', min: 1, max: 15, defaultCount: 15 },
+                    { id: 'SUB_SD_SOHN_MOHK_SOO', name: '손목수', min: 1, max: 11, defaultCount: 11 },
+                    { id: 'SUB_SD_EUE_BOK_SOO', name: '의복수', min: 1, max: 13, defaultCount: 13 }
                 ]
             },
             {
@@ -681,48 +740,47 @@
         ];
 
         // ★ 사전 등록 개별 동작 영상 URL 및 옵션 ('대분류ID::소분류ID::번호': 'URL' 또는 { url, speed, mirror, loop, start, end }) ★
-        // 생략 시 기본값: speed = 1.0, mirror = false, loop = true, start = 0, end = null(끝까지)
         const DEFAULT_VIDEO_URLS = {
             // 호신술
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::1': {'url': 'https://www.youtube.com/watch?v=wiAD2oWzwUc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 38, 'end': 60+37},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::2': {'url': 'https://www.youtube.com/watch?v=wiAD2oWzwUc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+40, 'end': 2*60+39},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::3': {'url': 'https://www.youtube.com/watch?v=wiAD2oWzwUc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+42, 'end': 3*60+52},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::4': {'url': 'https://www.youtube.com/watch?v=wiAD2oWzwUc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 3*60+53, 'end': 4*60+51},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::5': {'url': 'https://www.youtube.com/watch?v=wiAD2oWzwUc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 4*60+54, 'end': 5*60+40},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::6': {'url': 'https://www.youtube.com/watch?v=hwYiKseJDrU', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 22, 'end': 60+17},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::7': {'url': 'https://www.youtube.com/watch?v=hwYiKseJDrU', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+20, 'end': 2*60+17},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::8': {'url': 'https://www.youtube.com/watch?v=hwYiKseJDrU', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+20, 'end': 3*60+19},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::9': {'url': 'https://www.youtube.com/watch?v=hwYiKseJDrU', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 3*60+21, 'end': 4*60+10},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::10': {'url': 'https://www.youtube.com/watch?v=hwYiKseJDrU', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 4*60+12, 'end': 5*60+9},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::11': {'url': 'https://www.youtube.com/watch?v=rMQFhl3DhpY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 22, 'end': 60+9},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::12': {'url': 'https://www.youtube.com/watch?v=rMQFhl3DhpY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+12, 'end': 60+57},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::13': {'url': 'https://www.youtube.com/watch?v=rMQFhl3DhpY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+1, 'end': 2*60+49},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::14': {'url': 'https://www.youtube.com/watch?v=rMQFhl3DhpY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+52, 'end': 3*60+35},
-            'CAT_SELF_DEFENSE::SUB_SD_BASIC::15': {'url': 'https://www.youtube.com/watch?v=rMQFhl3DhpY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 3*60+38, 'end': 4*60+31},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::1': {'url': 'https://www.youtube.com/watch?v=3gdHrJdvLpk', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 20, 'end': 60+37},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::2': {'url': 'https://www.youtube.com/watch?v=3gdHrJdvLpk', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+40, 'end': 2*60+39},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::3': {'url': 'https://www.youtube.com/watch?v=3gdHrJdvLpk', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+42, 'end': 3*60+58},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::4': {'url': 'https://www.youtube.com/watch?v=3gdHrJdvLpk', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 4*60, 'end': 5*60+4},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::5': {'url': 'https://www.youtube.com/watch?v=XNC_THOA-FY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 20, 'end': 60+27},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::6': {'url': 'https://www.youtube.com/watch?v=XNC_THOA-FY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+30, 'end': 2*60+33},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::7': {'url': 'https://www.youtube.com/watch?v=XNC_THOA-FY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+36, 'end': 3*60+38},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::8': {'url': 'https://www.youtube.com/watch?v=737y-99XThM', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 21, 'end': 60+13},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::9': {'url': 'https://www.youtube.com/watch?v=737y-99XThM', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+16, 'end': 2*60+1},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::10': {'url': 'https://www.youtube.com/watch?v=737y-99XThM', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+4, 'end': 2*60+51},
-            'CAT_SELF_DEFENSE::SUB_SD_WRIST::11': {'url': 'https://www.youtube.com/watch?v=737y-99XThM', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+53, 'end': 3*60+44},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::1': {'url': 'https://www.youtube.com/watch?v=xqEUQdxct7U', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 25, 'end': 60+18},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::2': {'url': 'https://www.youtube.com/watch?v=xqEUQdxct7U', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+21, 'end': 2*60+13},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::3': {'url': 'https://www.youtube.com/watch?v=xqEUQdxct7U', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+16, 'end': 3*60+20},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::4': {'url': 'https://www.youtube.com/watch?v=QUbdTEs_x08', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 26, 'end': 60+14},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::5': {'url': 'https://www.youtube.com/watch?v=QUbdTEs_x08', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+17, 'end': 2*60+17},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::6': {'url': 'https://www.youtube.com/watch?v=QUbdTEs_x08', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+20, 'end': 3*60+22},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::7': {'url': 'https://www.youtube.com/watch?v=NS2hmLSd3QQ', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 26, 'end': 60+45},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::8': {'url': 'https://www.youtube.com/watch?v=NS2hmLSd3QQ', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+48, 'end': 2*60+36},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::9': {'url': 'https://www.youtube.com/watch?v=NS2hmLSd3QQ', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+39, 'end': 3*60+47},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::10': {'url': 'https://www.youtube.com/watch?v=0Znu0uV4CW0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 25, 'end': 60+6},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::11': {'url': 'https://www.youtube.com/watch?v=0Znu0uV4CW0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+9, 'end': 60+50},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::12': {'url': 'https://www.youtube.com/watch?v=0Znu0uV4CW0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 60+53, 'end': 2*60+40},
-            'CAT_SELF_DEFENSE::SUB_SD_CLOTHING::13': {'url': 'https://www.youtube.com/watch?v=0Znu0uV4CW0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2*60+43, 'end': 3*60+32},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::1': {'url': 'https://www.youtube.com/watch?v=Gf-F6Dks9e4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::2': {'url': 'https://www.youtube.com/watch?v=IIsZUpL9yYc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::3': {'url': 'https://www.youtube.com/watch?v=uWPrrCS9LAM', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::4': {'url': 'https://www.youtube.com/watch?v=p6f5-zcHx0U', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::5': {'url': 'https://www.youtube.com/watch?v=gNs63VuF788', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::6': {'url': 'https://www.youtube.com/watch?v=TUN3PajOdy8', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::7': {'url': 'https://www.youtube.com/watch?v=jSlts_xDmSY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::8': {'url': 'https://www.youtube.com/watch?v=lOTOunWFZkc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::9': {'url': 'https://www.youtube.com/watch?v=RSMUGtShA3c', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::10': {'url': 'https://www.youtube.com/watch?v=PMCrRbfiz98', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::11': {'url': 'https://www.youtube.com/watch?v=IOo51bIf4IU', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::12': {'url': 'https://www.youtube.com/watch?v=nsnFIBIIOdo', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::13': {'url': 'https://www.youtube.com/watch?v=guHofGDfLhY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::14': {'url': 'https://www.youtube.com/watch?v=satYSesVZTw', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::15': {'url': 'https://www.youtube.com/watch?v=VUFqhbeTBbs', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::1': {'url': 'https://www.youtube.com/watch?v=Y3mhUpWrop4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::2': {'url': 'https://www.youtube.com/watch?v=aZwu--0QhAs', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::3': {'url': 'https://www.youtube.com/watch?v=eOeyi_zieDg', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::4': {'url': 'https://www.youtube.com/watch?v=FesF9BlUsSI', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::5': {'url': 'https://www.youtube.com/watch?v=wvp8LNGnN9k', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::6': {'url': 'https://www.youtube.com/watch?v=0BFjX4QTsV8', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::7': {'url': 'https://www.youtube.com/watch?v=3CkAxIoYxUg', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::8': {'url': 'https://www.youtube.com/watch?v=AL6IETQKKrk', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::9': {'url': 'https://www.youtube.com/watch?v=1BD7uYx2FT0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::10': {'url': 'https://www.youtube.com/watch?v=cZR_nXv0BgI', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_SOHN_MOHK_SOO::11': {'url': 'https://www.youtube.com/watch?v=vnzdXffzUPs', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::1': {'url': 'https://www.youtube.com/watch?v=taoK4pZkZs0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 2, 'end': 29},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::2': {'url': 'https://www.youtube.com/watch?v=taoK4pZkZs0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 31.2, 'end': 43},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::3': {'url': 'https://www.youtube.com/watch?v=qkVmL07-Dws', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 4.5, 'end': 21},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::4': {'url': 'https://www.youtube.com/watch?v=mbfzwa2gXY0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': 22},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::5': {'url': 'https://www.youtube.com/watch?v=mbfzwa2gXY0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 34, 'end': 41},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::6': {'url': 'https://www.youtube.com/watch?v=mbfzwa2gXY0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 46, 'end': null},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::7': {'url': 'https://www.youtube.com/watch?v=-sY-bzWcBiE', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': 21},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::8': {'url': 'https://www.youtube.com/watch?v=-sY-bzWcBiE', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 24, 'end': 34.5},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::9': {'url': 'https://www.youtube.com/watch?v=-sY-bzWcBiE', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 36, 'end': 52.5},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::10': {'url': 'https://www.youtube.com/watch?v=iTefUEj0KL4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': 11},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::11': {'url': 'https://www.youtube.com/watch?v=iTefUEj0KL4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 13, 'end': 24.8},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::12': {'url': 'https://www.youtube.com/watch?v=iTefUEj0KL4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 27, 'end': 49},
+            'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::13': {'url': 'https://www.youtube.com/watch?v=UuUyuFXRYQE', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 5, 'end': null},
 
             // 형
             'CAT_FORM::SUB_FUNDAMENTAL_FORM::1': {'url': 'https://www.youtube.com/shorts/_4md2PHhNBY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
@@ -754,136 +812,124 @@
             'CAT_NUNCHAKU::SUB_SINGLE_HAND_NUNCHAKU::14': {'url': 'https://youtu.be/x_3cxLJvRzg?si=uYWnea_vT16TCW2s', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 7*60+2, 'end': 7*60+13},
             'CAT_NUNCHAKU::SUB_SINGLE_HAND_NUNCHAKU::15': {'url': 'https://youtu.be/x_3cxLJvRzg?si=uYWnea_vT16TCW2s', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 7*60+15, 'end': 7*60+29},
             'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::1': {'url': 'https://youtu.be/iYTTWWNsPXk', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 60+11, 'end': 60+25},
-            'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::2': {'url': 'https://youtu.be/X4wxn-zvoc8', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 5, 'end': 14},
-            // 'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::3': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 0, 'end': 6},
+            'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::2': {'url': 'https://youtu.be/X4wxn-zvoc8', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 6, 'end': 15},
             'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::4': {'url': 'https://youtu.be/HAHiRZal5cE', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
-            // 'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::5': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::6': {'url': 'https://youtu.be/tSifFIjJQIQ', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 60+53, 'end': 2*60+3},
+            'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::6': {'url': 'https://youtu.be/tSifFIjJQIQ', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 60+53.2, 'end': 2*60+3},
             'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::7': {'url': 'https://youtu.be/tSifFIjJQIQ', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 2*60+6, 'end': 2*60+25},
             'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::8': {'url': 'https://youtu.be/tSifFIjJQIQ', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 2*60+25, 'end': 2*60+45},
-            // 'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::9': {'url': 'https://youtu.be/QB918XyE68w', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 2*60+54, 'end': }
-            // 'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::10': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            // 'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::11': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            // 'CAT_NUNCHAKU::SUB_SINGLE_HAND_NUNCHAKU_HYUNG::1': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            // 'CAT_NUNCHAKU::SUB_SPIN_NUNCHAKU::1': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            // 'CAT_NUNCHAKU::SUB_SPIN_NUNCHAKU::2': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            // 'CAT_NUNCHAKU::SUB_SPIN_NUNCHAKU::3': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': },
-            // 'CAT_NUNCHAKU::SUB_SPIN_NUNCHAKU::4': {'url': '', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': , 'end': }
-
-
         };
 
         // ★ 사전 등록 연습 재생목록 ({ id, videoId, title, speed, mirror, loop, start, end }) ★
         const DEFAULT_PLAYLIST_TRACKS = [
             {
                 id: 'pl_1',
-                videoId: 'wiAD2oWzwUc', // 11자리 유튜브 영상 ID
+                videoId: 'wiAD2oWzwUc',
                 title: '호신술 기본수 1~5번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 5*60+55      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 5*60+55
             },
             {
                 id: 'pl_2',
-                videoId: 'hwYiKseJDrU', // 11자리 유튜브 영상 ID
+                videoId: 'hwYiKseJDrU',
                 title: '호신술 기본수 6~10번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 5*60+24      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 5*60+24
             },
             {
                 id: 'pl_3',
-                videoId: 'rMQFhl3DhpY', // 11자리 유튜브 영상 ID
+                videoId: 'rMQFhl3DhpY',
                 title: '호신술 기본수 11~15번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 4*60+46      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 4*60+46
             },
             {
                 id: 'pl_4',
-                videoId: '3gdHrJdvLpk', // 11자리 유튜브 영상 ID
+                videoId: '3gdHrJdvLpk',
                 title: '호신술 손목수 1~4번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 5*60+18      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 5*60+18
             },
             {
                 id: 'pl_5',
-                videoId: 'XNC_THOA-FY', // 11자리 유튜브 영상 ID
+                videoId: 'XNC_THOA-FY',
                 title: '호신술 손목수 5~7번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 3*60+51      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 3*60+51
             },
             {
                 id: 'pl_6',
-                videoId: '737y-99XThM', // 11자리 유튜브 영상 ID
+                videoId: '737y-99XThM',
                 title: '호신술 손목수 8~11번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 3*60+57      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 3*60+57
             },
             {
                 id: 'pl_7',
-                videoId: 'xqEUQdxct7U', // 11자리 유튜브 영상 ID
+                videoId: 'xqEUQdxct7U',
                 title: '호신술 의복수 1~3번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 3*60+33      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 3*60+33
             },
             {
                 id: 'pl_8',
-                videoId: 'QUbdTEs_x08', // 11자리 유튜브 영상 ID
+                videoId: 'QUbdTEs_x08',
                 title: '호신술 의복수 4~6번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 3*60+34      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 3*60+34
             },
             {
                 id: 'pl_9',
-                videoId: 'NS2hmLSd3QQ', // 11자리 유튜브 영상 ID
+                videoId: 'NS2hmLSd3QQ',
                 title: '호신술 의복수 7~9번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 4*60      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 4*60
             },
             {
                 id: 'pl_10',
-                videoId: '0Znu0uV4CW0', // 11자리 유튜브 영상 ID
+                videoId: '0Znu0uV4CW0',
                 title: '호신술 의복수 10~13번',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 9.5,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: 3*60+45      // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 9.5,
+                end: 3*60+45
             },
             {
                 id: 'pl_11',
-                videoId: 'ABIAMtmMUpk', // 11자리 유튜브 영상 ID
+                videoId: 'ABIAMtmMUpk',
                 title: '기초 1형(Eng)',
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_12',
@@ -892,8 +938,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_13',
@@ -902,8 +948,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_17',
@@ -912,8 +958,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_18',
@@ -922,8 +968,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_19',
@@ -932,8 +978,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_20',
@@ -942,8 +988,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_21',
@@ -952,8 +998,8 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             },
             {
                 id: 'pl_22',
@@ -962,11 +1008,9 @@
                 speed: 1.0,
                 mirror: false,
                 loop: false,
-                start: 0,   // 10초부터 시작 (생략 또는 0이면 처음부터)
-                end: null     // 65초에서 종료 (생략 또는 null이면 영상 끝까지)
+                start: 0,
+                end: null
             }
-
-            
         ];
 
         const UNIQUE_BALL_PALETTE = [
@@ -1052,9 +1096,10 @@
         const historyList = document.getElementById('historyList');
         const historyCount = document.getElementById('historyCount');
         const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+        const floatingTopBtn = document.getElementById('floatingTopBtn');
 
         // ==========================================
-        // 2. 초기화 및 데이터 정규화 (기본값: 1.0x, 거울 OFF, LOOP ON, 처음~끝)
+        // 2. 초기화 및 데이터 정규화 (배속 옵션: 0.5, 1, 1.25, 1.5, 1.75, 2)
         // ==========================================
         function parseTimeInputToSeconds(val) {
             if (val === null || val === undefined) return null;
@@ -1077,8 +1122,43 @@
             return parseTimeInputToSeconds(String(val)) ?? fallback;
         }
 
+        function formatSpeedLabel(rate) {
+            return `${rate}x`;
+        }
+
+        function sanitizeSpeedRate(rawSpeed) {
+            const parsed = typeof rawSpeed === 'number' ? rawSpeed : parseFloat(rawSpeed);
+            if (isNaN(parsed)) return 1;
+            if (SPEED_OPTIONS.includes(parsed)) return parsed;
+            return SPEED_OPTIONS.reduce((closest, opt) =>
+                Math.abs(opt - parsed) < Math.abs(closest - parsed) ? opt : closest
+            , 1);
+        }
+
+        function updateSpeedButtonStates(selector, activeRate) {
+            const normalized = sanitizeSpeedRate(activeRate);
+            document.querySelectorAll(selector).forEach(btn => {
+                const btnRate = parseFloat(btn.dataset.speed);
+                const isActive = btnRate === normalized;
+                if (selector === '.unified-speed-btn') {
+                    btn.className = isActive
+                        ? 'unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-500 text-slate-950 border border-amber-400 shadow-sm transition cursor-pointer'
+                        : 'unified-speed-btn px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer';
+                } else {
+                    btn.className = isActive
+                        ? 'new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500 text-slate-950 border border-amber-400 transition cursor-pointer'
+                        : 'new-track-speed-btn px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer';
+                }
+            });
+        }
+
+        function selectNewTrackSpeed(rate) {
+            selectedNewTrackSpeed = sanitizeSpeedRate(rate);
+            updateSpeedButtonStates('.new-track-speed-btn', selectedNewTrackSpeed);
+        }
+
         function normalizeMediaConfig(raw = {}) {
-            const speed = typeof raw.speed === 'number' && !isNaN(raw.speed) ? raw.speed : (parseFloat(raw.speed) || 1.0);
+            const speed = sanitizeSpeedRate(raw.speed);
             const mirror = typeof raw.mirror === 'boolean' ? raw.mirror : false;
             const loop = typeof raw.loop === 'boolean' ? raw.loop : true;
             const start = parseFlexTime(raw.start, 0);
@@ -1087,8 +1167,33 @@
             return { speed, mirror, loop, start, end };
         }
 
+        function scrollToUnifiedPlayer() {
+            const playerSection = document.getElementById('unifiedPlayerSection');
+            if (playerSection) {
+                playerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateFloatingTopVisibility() {
+            if (!floatingTopBtn) return;
+            if (window.scrollY > 240) {
+                floatingTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                floatingTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            } else {
+                floatingTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                floatingTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+            }
+        }
+
+        window.addEventListener('scroll', updateFloatingTopVisibility, { passive: true });
+
         window.addEventListener('DOMContentLoaded', () => {
             setAnimSpeed('instant');
+            selectNewTrackSpeed(1);
             loadCurriculum();
             loadVideoUrls();
             loadExamSettings();
@@ -1099,6 +1204,7 @@
             populateCategorySelect();
             renderPlaylistTrackList();
             switchPlayerTab('exam');
+            updateFloatingTopVisibility();
 
             [minInput, maxInput, countInput].forEach(input => {
                 input.addEventListener('input', () => {
@@ -1293,6 +1399,22 @@
             }
         }
 
+        function stopPlayingVideoForDraw() {
+            stopSegmentMonitor();
+            if (unifiedYtPlayer) {
+                try {
+                    if (typeof unifiedYtPlayer.pauseVideo === 'function') {
+                        unifiedYtPlayer.pauseVideo();
+                    }
+                } catch (e) {}
+            }
+            const viewport = document.getElementById('unifiedPlayerViewport');
+            const iframe = viewport?.querySelector('iframe');
+            if (iframe && (!unifiedYtPlayer || typeof unifiedYtPlayer.pauseVideo !== 'function')) {
+                iframe.src = 'about:blank';
+            }
+        }
+
         function switchPlayerTab(tabName) {
             activePlayerTab = tabName;
 
@@ -1332,7 +1454,6 @@
             const pill = document.getElementById('unifiedStatusPill');
             const viewport = document.getElementById('unifiedPlayerViewport');
 
-            const speedSel = document.getElementById('unifiedSpeedSelect');
             const mirrorBtn = document.getElementById('unifiedMirrorBtn');
             const loopBtn = document.getElementById('unifiedLoopBtn');
             const startInput = document.getElementById('unifiedStartInput');
@@ -1376,9 +1497,9 @@
             }
 
             viewport.style.transform = cfg.mirror ? 'scaleX(-1)' : 'scaleX(1)';
-            speedSel.value = String(cfg.speed);
+            updateSpeedButtonStates('.unified-speed-btn', cfg.speed);
 
-            const flags = [`${cfg.speed}x`];
+            const flags = [formatSpeedLabel(cfg.speed)];
             if (cfg.mirror) flags.push('거울');
             if (cfg.loop) flags.push('반복');
             pill.textContent = flags.join(' · ');
@@ -1567,7 +1688,7 @@
         }
 
         function handleUnifiedSpeedChange(val) {
-            const rate = parseFloat(val) || 1.0;
+            const rate = sanitizeSpeedRate(val);
             const ok = mutateActiveMediaConfig(cfg => { cfg.speed = rate; });
             if (ok && unifiedYtPlayer && typeof unifiedYtPlayer.setPlaybackRate === 'function') {
                 try { unifiedYtPlayer.setPlaybackRate(rate); } catch (e) {}
@@ -1618,6 +1739,8 @@
             if (currentNumbers.length > 0 && !isAnimating) {
                 renderNumbers(currentNumbers, false);
             }
+
+            scrollToUnifiedPlayer();
         }
 
         function saveExamMoveYoutubeUrl() {
@@ -1682,7 +1805,6 @@
         function addPlaylistTrackItem() {
             const titleEl = document.getElementById('newTrackTitleInput');
             const urlEl = document.getElementById('newTrackUrlInput');
-            const speedEl = document.getElementById('newTrackSpeedSelect');
             const mirrorEl = document.getElementById('newTrackMirrorCheck');
             const loopEl = document.getElementById('newTrackLoopCheck');
             const startEl = document.getElementById('newTrackStartInput');
@@ -1706,7 +1828,7 @@
                 id: 'trk_' + Date.now(),
                 videoId,
                 title: titleEl.value.trim() || `국술 연습 영상 #${playlistTracks.length + 1}`,
-                speed: parseFloat(speedEl.value) || 1.0,
+                speed: sanitizeSpeedRate(selectedNewTrackSpeed),
                 mirror: Boolean(mirrorEl.checked),
                 loop: Boolean(loopEl.checked),
                 start: startSec,
@@ -1795,7 +1917,7 @@
                         </button>
                     </div>
                     <div class="flex flex-wrap items-center gap-1 text-[10px]">
-                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">${trk.speed}x</span>
+                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">${formatSpeedLabel(trk.speed)}</span>
                         ${trk.mirror ? '<span class="px-1.5 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-700/50 font-bold">거울</span>' : ''}
                         ${trk.loop ? '<span class="px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/50 font-bold">반복</span>' : ''}
                         <span class="px-1.5 py-0.5 rounded bg-slate-800/80 text-slate-400">${rangeText}</span>
@@ -2233,6 +2355,7 @@
                     return;
                 }
                 hideError();
+                stopPlayingVideoForDraw();
                 initAudioContext();
                 min = Math.min(...failedPool);
                 max = Math.max(...failedPool);
@@ -2245,6 +2368,7 @@
                     return;
                 }
                 hideError();
+                stopPlayingVideoForDraw();
                 initAudioContext();
                 ({ min, max, count } = validation);
                 drawn = generateUniqueNumbers(min, max, count);
