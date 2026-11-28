@@ -89,15 +89,15 @@
                             Kuk Sool Won
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-400 hidden sm:block">무작위 번호 추첨 · 통합 탭 플레이어(심사 영상 &amp; 연습 재생목록)</p>
+                    <p class="text-[11px] text-slate-400 hidden sm:block">다중 과목·범위 추첨 · 통합 탭 플레이어(심사 영상 &amp; 연습 재생목록)</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2">
                 <button type="button" onclick="openCategoryModal()" 
-                        class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-500/50 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 active:scale-95">
-                    <i class="fa-solid fa-folder-plus"></i>
-                    <span>과목·항목 관리</span>
+                        class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-500/50 text-xs sm:text-sm font-bold transition flex items-center gap-1.5 active:scale-95">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>설정</span>
                 </button>
             </div>
         </div>
@@ -108,107 +108,100 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             
             <!-- ================================================================= -->
-            <!-- 좌측 컬럼 (6칸): 심사 과목 선택 · 무작위 번호 추첨 -->
+            <!-- 좌측 컬럼 (6칸): 심사 과목 선택 · 다중 범위 추첨 -->
             <!-- ================================================================= -->
             <div class="lg:col-span-6 space-y-6">
                 
                 <!-- 1. 국술원 과목 선택 및 추첨 설정 카드 -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 transition-all">
-                    <div class="mb-5 pb-5 border-b border-slate-100">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-5 rounded-full bg-amber-500 inline-block"></span>
-                                <h2 class="text-sm sm:text-base font-extrabold text-slate-900">심사 과목 및 세부 항목 선택</h2>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="subStatsBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
-                                    성공 0 · 실패 0
-                                </span>
-                                <button type="button" onclick="openCategoryModal()" class="text-xs font-semibold text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-200/80 transition flex items-center gap-1">
-                                    <i class="fa-solid fa-plus"></i> 항목 관리
-                                </button>
-                            </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-5 rounded-full bg-amber-500 inline-block"></span>
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">심사 과목 · 소분류 및 숫자 범위</h2>
                         </div>
+                        <span id="subStatsBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                            성공 0 · 실패 0
+                        </span>
+                    </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
-                            <div class="relative">
-                                <div class="flex items-center h-6 mb-1.5">
-                                    <label for="categorySelect" class="block text-xs font-bold text-slate-500 leading-none">1단계 · 과목 (대분류)</label>
-                                </div>
+                    <!-- 입력 영역 (1회만 표시) -->
+                    <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">대분류 (과목)</label>
                                 <div class="relative">
-                                    <select id="categorySelect" onchange="handleCategoryChange()" 
-                                            class="w-full appearance-none bg-slate-50 hover:bg-slate-100/70 border border-slate-300 rounded-xl px-3.5 py-2.5 pr-9 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer">
+                                    <select id="formCategorySelect" onchange="handleFormCategoryChange(this.value)"
+                                            class="w-full appearance-none bg-white hover:bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer">
                                     </select>
-                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
-                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-500">
+                                        <i class="fa-solid fa-chevron-down text-[11px]"></i>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="relative">
-                                <div class="flex items-center justify-between h-6 mb-1.5">
-                                    <label for="subItemSelect" class="block text-xs font-bold text-slate-500 leading-none">2단계 · 소분류 (세부 항목)</label>
-                                    <span id="savedMediaCountBadge" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded-full leading-none hidden">
-                                        <i class="fa-solid fa-film mr-0.5"></i> 영상 0개
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">소분류 (세부 항목)</label>
+                                <div class="relative">
+                                    <select id="formSubItemSelect" onchange="handleFormSubItemChange(this.value)"
+                                            class="w-full appearance-none bg-white hover:bg-amber-50/50 border border-amber-300/90 rounded-xl px-3 py-2 pr-8 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer">
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200/90 focus-within:border-amber-500 transition">
+                                <label class="block text-[11px] font-bold text-slate-500 mb-0.5">시작 번호</label>
+                                <input type="number" id="formMinInput" oninput="handleFormNumberChange()"
+                                       class="w-full bg-transparent text-base sm:text-lg font-extrabold text-slate-900 focus:outline-none">
+                            </div>
+
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200/90 focus-within:border-amber-500 transition">
+                                <label class="block text-[11px] font-bold text-slate-500 mb-0.5">종료 번호</label>
+                                <input type="number" id="formMaxInput" oninput="handleFormNumberChange()"
+                                       class="w-full bg-transparent text-base sm:text-lg font-extrabold text-slate-900 focus:outline-none">
+                            </div>
+
+                            <div class="bg-white p-2.5 rounded-xl border border-slate-200/90 focus-within:border-amber-500 transition">
+                                <div class="flex justify-between items-center gap-1 mb-0.5">
+                                    <label class="block text-[11px] font-bold text-slate-500">추첨 개수</label>
+                                    <span id="formRangeBadge" class="text-[10px] font-bold text-amber-700 bg-amber-100/90 px-1.5 py-0.5 rounded">
+                                        총 0개
                                     </span>
                                 </div>
-                                <div class="relative">
-                                    <select id="subItemSelect" onchange="handleSubItemChange()" 
-                                            class="w-full appearance-none bg-amber-50/50 hover:bg-amber-50 border border-amber-300/90 rounded-xl px-3.5 py-2.5 pr-9 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 transition cursor-pointer">
-                                    </select>
-                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-amber-600">
-                                        <i class="fa-solid fa-chevron-down text-xs"></i>
-                                    </div>
-                                </div>
+                                <input type="number" id="formCountInput" min="1" oninput="handleFormNumberChange()"
+                                       class="w-full bg-transparent text-base sm:text-lg font-extrabold text-amber-600 focus:outline-none">
                             </div>
                         </div>
                     </div>
 
-                    <!-- 소분류 기본 범위 안내 & 저장 바 -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 bg-amber-50/70 border border-amber-200/80 rounded-xl px-3 py-2">
-                        <div class="flex items-center gap-1.5 text-xs text-slate-700">
-                            <i class="fa-solid fa-sliders text-amber-600"></i>
-                            <span>기본 설정: <strong id="currentSubDefaultLabel" class="text-slate-900">1 ~ 15번 (5개)</strong></span>
-                        </div>
-                        <button type="button" id="saveSubDefaultBtn" onclick="saveCurrentRangeAsSubDefault()"
-                                class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold transition flex items-center gap-1 active:scale-95">
-                            <i class="fa-solid fa-floppy-disk"></i>
-                            <span>현재 번호 기본값 저장</span>
-                        </button>
-                    </div>
+                    <!-- 추가 버튼 (딱 1개) -->
+                    <button type="button" onclick="addConfiguredItem()"
+                            class="mt-3 w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 active:scale-[0.99] shadow-sm">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>추가</span>
+                    </button>
 
-                    <!-- 숫자 범위 및 개수 입력 -->
-                    <div class="grid grid-cols-3 gap-2.5 mb-4">
-                        <div class="bg-slate-50/80 p-3 rounded-xl border border-slate-200/90 focus-within:border-amber-500 focus-within:bg-white transition">
-                            <label for="minInput" class="block text-xs font-bold text-slate-500 mb-1">시작 번호</label>
-                            <input type="number" id="minInput" value="1" class="w-full bg-transparent text-lg sm:text-xl font-extrabold text-slate-900 focus:outline-none">
+                    <!-- 추가된 설정 목록: 대분류/소분류/숫자 범위: 0~0/추첨 개수: n개   X -->
+                    <div id="addedConfigsWrapper" class="hidden mt-3 space-y-2">
+                        <div class="text-[11px] font-bold text-slate-500 flex items-center justify-between">
+                            <span>추가된 추첨 설정</span>
+                            <span id="addedConfigsCountLabel" class="text-amber-700 font-extrabold">0개</span>
                         </div>
-
-                        <div class="bg-slate-50/80 p-3 rounded-xl border border-slate-200/90 focus-within:border-amber-500 focus-within:bg-white transition">
-                            <label for="maxInput" class="block text-xs font-bold text-slate-500 mb-1">종료 번호</label>
-                            <input type="number" id="maxInput" value="15" class="w-full bg-transparent text-lg sm:text-xl font-extrabold text-slate-900 focus:outline-none">
-                        </div>
-
-                        <div class="bg-slate-50/80 p-3 rounded-xl border border-slate-200/90 focus-within:border-amber-500 focus-within:bg-white transition">
-                            <div class="flex justify-between items-center mb-1">
-                                <label for="countInput" class="block text-xs font-bold text-slate-500">연습 개수</label>
-                                <span id="rangeInfoBadge" class="text-[10px] font-bold text-amber-700 bg-amber-100/80 px-1.5 py-0.5 rounded">총 15개</span>
-                            </div>
-                            <input type="number" id="countInput" value="5" min="1" class="w-full bg-transparent text-lg sm:text-xl font-extrabold text-amber-600 focus:outline-none">
-                        </div>
+                        <div id="addedConfigsList" class="space-y-1.5"></div>
                     </div>
 
                     <!-- 유효성 에러 메시지 -->
-                    <div id="errorBox" class="hidden mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
+                    <div id="errorBox" class="hidden mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
                         <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-500"></i>
                         <span id="errorMessage" class="font-medium">오류 메시지</span>
                     </div>
 
                     <!-- 옵션 토글 & 추첨 실행 버튼 -->
-                    <div class="flex flex-col gap-3.5 pt-3 border-t border-slate-100">
+                    <div class="flex flex-col gap-3.5 pt-4 mt-4 border-t border-slate-100">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <label class="inline-flex items-center cursor-pointer select-none py-1">
-                                <input type="checkbox" id="sortToggle" class="sr-only peer" checked>
+                                <input type="checkbox" id="sortToggle" class="sr-only peer">
                                 <div class="relative w-10 h-5 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
                                 <span class="ms-2 text-xs font-semibold text-slate-700" id="sortLabel">추첨 순서대로 보기</span>
                             </label>
@@ -242,7 +235,7 @@
                     </div>
                 </section>
 
-                <!-- 2. 추첨된 연습 번호 결과 카드 -->
+                <!-- 2. 추첨된 연습 번호 결과 카드 (대분류·소분류·범위 그룹별 구분 표시) -->
                 <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <div class="flex flex-wrap items-center gap-2">
@@ -263,13 +256,13 @@
                         <span class="w-5 h-5 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 font-bold">
                             <i class="fa-solid fa-play text-[9px]"></i>
                         </span>
-                        <span><strong>번호 공 클릭</strong> 시 우측 통합 플레이어의 <strong>[심사 번호 시범 영상]</strong> 탭에서 바로 재생됩니다.</span>
+                        <span><strong>번호 공 클릭</strong> 시 우측 통합 플레이어의 <strong>[심사 번호 시범 영상]</strong> 탭에서 해당 과목·소분류 영상이 재생됩니다.</span>
                     </div>
 
-                    <div id="resultContainer" class="min-h-[156px] rounded-xl bg-slate-50/80 border border-dashed border-slate-300 p-4 flex flex-wrap items-start justify-center gap-2.5 transition-all">
+                    <div id="resultContainer" class="min-h-[156px] rounded-xl bg-slate-50/80 border border-dashed border-slate-300 p-4 space-y-3 transition-all">
                         <div class="text-center text-slate-400 py-5 w-full">
                             <i class="fa-solid fa-award text-3xl mb-2 text-amber-500/60 block"></i>
-                            <p class="text-xs sm:text-sm font-medium text-slate-500">과목과 세부 항목을 선택한 뒤 <strong class="text-slate-800">심사 번호 추첨하기</strong>를 눌러주세요.</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-500">과목·소분류와 범위를 설정(<strong class="text-slate-800">추가</strong>로 목록 추가 가능)한 뒤 <strong class="text-slate-800">심사 번호 추첨하기</strong>를 눌러주세요.</p>
                         </div>
                     </div>
 
@@ -282,7 +275,7 @@
                             <span class="inline-flex items-center gap-1 font-semibold text-emerald-700"><i class="fa-solid fa-circle-check"></i> 성공</span>
                             <span class="inline-flex items-center gap-1 font-semibold text-rose-600"><i class="fa-solid fa-circle-xmark"></i> 실패</span>
                         </div>
-                        <span class="text-slate-400">번호 클릭 → 우측 플레이어 연동</span>
+                        <span class="text-slate-400">설정별 구분 · 번호 클릭 → 우측 재생</span>
                     </div>
                 </section>
             </div>
@@ -402,7 +395,7 @@
                                 </div>
                             </div>
 
-                            <!-- 시작 시간 ~ 종료 시간 설정 (기본값 비움 = 영상 맨 처음 ~ 맨 끝) -->
+                            <!-- 시작 시간 ~ 종료 시간 설정 -->
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
                                 <span class="text-slate-400 font-semibold">구간 설정 (초 또는 분:초, 비우면 처음~끝):</span>
                                 <div class="flex items-center gap-1.5">
@@ -586,14 +579,14 @@
     </button>
 
     <!-- ===================================================================== -->
-    <!-- 모달: 국술원 과목 및 세부 항목 관리 (추가/수정/삭제/JSON 백업) -->
+    <!-- 모달: 설정 (국술원 과목 및 세부 항목 관리 / 백업 / 복원) -->
     <!-- ===================================================================== -->
     <div id="categoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm overflow-y-auto">
         <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-pop-in">
             <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-amber-500/40">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-folder-tree text-amber-400 text-lg"></i>
-                    <h3 class="text-base sm:text-lg font-extrabold">심사 과목 및 세부 항목 관리</h3>
+                    <i class="fa-solid fa-gear text-amber-400 text-lg"></i>
+                    <h3 class="text-base sm:text-lg font-extrabold">설정 · 심사 과목 및 세부 항목 관리</h3>
                 </div>
                 <button type="button" onclick="closeCategoryModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -739,9 +732,7 @@
             }
         ];
 
-        // ★ 사전 등록 개별 동작 영상 URL 및 옵션 ('대분류ID::소분류ID::번호': 'URL' 또는 { url, speed, mirror, loop, start, end }) ★
         const DEFAULT_VIDEO_URLS = {
-            // 호신술
             'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::1': {'url': 'https://www.youtube.com/watch?v=Gf-F6Dks9e4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
             'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::2': {'url': 'https://www.youtube.com/watch?v=IIsZUpL9yYc', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
             'CAT_SELF_DEFENSE::SUB_SD_KI_BOHN_SOO::3': {'url': 'https://www.youtube.com/watch?v=uWPrrCS9LAM', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
@@ -782,7 +773,6 @@
             'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::12': {'url': 'https://www.youtube.com/watch?v=iTefUEj0KL4', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 27, 'end': 49},
             'CAT_SELF_DEFENSE::SUB_SD_EUE_BOK_SOO::13': {'url': 'https://www.youtube.com/watch?v=UuUyuFXRYQE', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 5, 'end': null},
 
-            // 형
             'CAT_FORM::SUB_FUNDAMENTAL_FORM::1': {'url': 'https://www.youtube.com/shorts/_4md2PHhNBY', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
             'CAT_FORM::SUB_FUNDAMENTAL_FORM::2': {'url': 'https://www.youtube.com/shorts/rwNcFuzWQLI', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
             'CAT_FORM::SUB_FUNDAMENTAL_FORM::3': {'url': 'https://www.youtube.com/shorts/iAC3c89iBd0', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
@@ -795,7 +785,6 @@
             'CAT_FORM::SUB_ADVANCED_FORM::1': {'url': 'https://www.youtube.com/watch?v=ZRKwmnLisWQ', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
             'CAT_FORM::SUB_SWARD_DANCE_FORM::1': {'url': 'https://www.youtube.com/watch?v=8Ds6-DkrNuE', 'speed': 1.5, 'mirror': false, 'loop': true, 'start': 0, 'end': null},
 
-            // 쌍절곤
             'CAT_NUNCHAKU::SUB_SINGLE_HAND_NUNCHAKU::1': {'url': 'https://youtu.be/x_3cxLJvRzg?si=uYWnea_vT16TCW2s', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 7, 'end': 12},
             'CAT_NUNCHAKU::SUB_SINGLE_HAND_NUNCHAKU::2': {'url': 'https://youtu.be/x_3cxLJvRzg?si=uYWnea_vT16TCW2s', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 12, 'end': 23},
             'CAT_NUNCHAKU::SUB_SINGLE_HAND_NUNCHAKU::3': {'url': 'https://youtu.be/x_3cxLJvRzg?si=uYWnea_vT16TCW2s', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 22, 'end': 32},
@@ -819,198 +808,26 @@
             'CAT_NUNCHAKU::SUB_TWO_HANDS_NUNCHAKU::8': {'url': 'https://youtu.be/tSifFIjJQIQ', 'speed': 1.0, 'mirror': false, 'loop': true, 'start': 2*60+25, 'end': 2*60+45},
         };
 
-        // ★ 사전 등록 연습 재생목록 ({ id, videoId, title, speed, mirror, loop, start, end }) ★
         const DEFAULT_PLAYLIST_TRACKS = [
-            {
-                id: 'pl_1',
-                videoId: 'wiAD2oWzwUc',
-                title: '호신술 기본수 1~5번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 5*60+55
-            },
-            {
-                id: 'pl_2',
-                videoId: 'hwYiKseJDrU',
-                title: '호신술 기본수 6~10번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 5*60+24
-            },
-            {
-                id: 'pl_3',
-                videoId: 'rMQFhl3DhpY',
-                title: '호신술 기본수 11~15번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 4*60+46
-            },
-            {
-                id: 'pl_4',
-                videoId: '3gdHrJdvLpk',
-                title: '호신술 손목수 1~4번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 5*60+18
-            },
-            {
-                id: 'pl_5',
-                videoId: 'XNC_THOA-FY',
-                title: '호신술 손목수 5~7번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 3*60+51
-            },
-            {
-                id: 'pl_6',
-                videoId: '737y-99XThM',
-                title: '호신술 손목수 8~11번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 3*60+57
-            },
-            {
-                id: 'pl_7',
-                videoId: 'xqEUQdxct7U',
-                title: '호신술 의복수 1~3번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 3*60+33
-            },
-            {
-                id: 'pl_8',
-                videoId: 'QUbdTEs_x08',
-                title: '호신술 의복수 4~6번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 3*60+34
-            },
-            {
-                id: 'pl_9',
-                videoId: 'NS2hmLSd3QQ',
-                title: '호신술 의복수 7~9번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 4*60
-            },
-            {
-                id: 'pl_10',
-                videoId: '0Znu0uV4CW0',
-                title: '호신술 의복수 10~13번',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 9.5,
-                end: 3*60+45
-            },
-            {
-                id: 'pl_11',
-                videoId: 'ABIAMtmMUpk',
-                title: '기초 1형(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_12',
-                videoId: 'eDzVxfQ43o8',
-                title: '기초 2형(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_13',
-                videoId: '-4Xs3a6-SbM',
-                title: '기초 3형(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_17',
-                videoId: 'wG2Qlu2feHc',
-                title: '초급형(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_18',
-                videoId: 'yYHNzqMwvgk',
-                title: '중급형_1(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_19',
-                videoId: 'U4mAiihtHNc',
-                title: '중급형_2(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_20',
-                videoId: 'qFA4iSomRuA',
-                title: '중급형_3(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_21',
-                videoId: '5UcccOBSbmw',
-                title: '중급형_4(Eng)',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            },
-            {
-                id: 'pl_22',
-                videoId: 'uYWnea_vT16TCW2s',
-                title: '한 손 쌍절곤',
-                speed: 1.0,
-                mirror: false,
-                loop: false,
-                start: 0,
-                end: null
-            }
+            { id: 'pl_1', videoId: 'wiAD2oWzwUc', title: '호신술 기본수 1~5번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 5*60+55 },
+            { id: 'pl_2', videoId: 'hwYiKseJDrU', title: '호신술 기본수 6~10번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 5*60+24 },
+            { id: 'pl_3', videoId: 'rMQFhl3DhpY', title: '호신술 기본수 11~15번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 4*60+46 },
+            { id: 'pl_4', videoId: '3gdHrJdvLpk', title: '호신술 손목수 1~4번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 5*60+18 },
+            { id: 'pl_5', videoId: 'XNC_THOA-FY', title: '호신술 손목수 5~7번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 3*60+51 },
+            { id: 'pl_6', videoId: '737y-99XThM', title: '호신술 손목수 8~11번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 3*60+57 },
+            { id: 'pl_7', videoId: 'xqEUQdxct7U', title: '호신술 의복수 1~3번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 3*60+33 },
+            { id: 'pl_8', videoId: 'QUbdTEs_x08', title: '호신술 의복수 4~6번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 3*60+34 },
+            { id: 'pl_9', videoId: 'NS2hmLSd3QQ', title: '호신술 의복수 7~9번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 4*60 },
+            { id: 'pl_10', videoId: '0Znu0uV4CW0', title: '호신술 의복수 10~13번', speed: 1.0, mirror: false, loop: false, start: 9.5, end: 3*60+45 },
+            { id: 'pl_11', videoId: 'ABIAMtmMUpk', title: '기초 1형(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_12', videoId: 'eDzVxfQ43o8', title: '기초 2형(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_13', videoId: '-4Xs3a6-SbM', title: '기초 3형(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_17', videoId: 'wG2Qlu2feHc', title: '초급형(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_18', videoId: 'yYHNzqMwvgk', title: '중급형_1(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_19', videoId: 'U4mAiihtHNc', title: '중급형_2(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_20', videoId: 'qFA4iSomRuA', title: '중급형_3(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_21', videoId: '5UcccOBSbmw', title: '중급형_4(Eng)', speed: 1.0, mirror: false, loop: false, start: 0, end: null },
+            { id: 'pl_22', videoId: 'uYWnea_vT16TCW2s', title: '한 손 쌍절곤', speed: 1.0, mirror: false, loop: false, start: 0, end: null }
         ];
 
         const UNIQUE_BALL_PALETTE = [
@@ -1037,14 +854,14 @@
         ];
 
         const STORAGE_KEYS = {
-            CURRICULUM: 'ksw_curriculum_v7',
-            VIDEO_URLS: 'ksw_video_urls_v7',
-            VIDEO_META: 'ksw_default_video_meta_v7',
-            EXAM_SETTINGS: 'ksw_exam_video_settings_v7',
-            OUTCOMES: 'ksw_move_outcomes_v7',
-            HISTORY: 'ksw_practice_history_v7',
-            LAST_SELECTION: 'ksw_last_selection_v7',
-            PLAYLIST_TRACKS: 'ksw_unified_playlist_tracks_v7'
+            CURRICULUM: 'ksw_curriculum_v8',
+            VIDEO_URLS: 'ksw_video_urls_v8',
+            VIDEO_META: 'ksw_default_video_meta_v8',
+            EXAM_SETTINGS: 'ksw_exam_video_settings_v8',
+            OUTCOMES: 'ksw_move_outcomes_v8',
+            HISTORY: 'ksw_practice_history_v8',
+            LAST_SELECTION: 'ksw_last_selection_v8',
+            PLAYLIST_TRACKS: 'ksw_unified_playlist_tracks_v8'
         };
 
         let curriculumData = [];
@@ -1052,6 +869,12 @@
         let defaultVideoMetaMap = {};
         let examSettingsMap = {};
         let moveOutcomesMap = {};
+
+        // 추가 버튼으로 쌓이는 추첨 설정 목록: [{ id, catId, catName, subId, subName, min, max, count }]
+        let addedConfigs = [];
+
+        // 추첨 결과 그룹 상태: [{ groupId, ctx, min, max, count, drawOrder, displayNumbers, onlyFailed }]
+        let currentResultGroups = [];
 
         let activePlayerTab = 'exam';
         let activeExamTarget = null;
@@ -1062,25 +885,25 @@
         let isYtApiReady = Boolean(window.YT && window.YT.Player);
         let segmentMonitorTimer = null;
 
-        let currentNumbers = [];
-        let currentDrawOrder = [];
-        let currentBatchOutcomes = {};
         let historyData = [];
         let isAnimating = false;
         let animSpeed = 'instant';
         let soundEnabled = true;
         let audioCtx = null;
 
-        const categorySelect = document.getElementById('categorySelect');
-        const subItemSelect = document.getElementById('subItemSelect');
-        const savedMediaCountBadge = document.getElementById('savedMediaCountBadge');
+        const formCategorySelect = document.getElementById('formCategorySelect');
+        const formSubItemSelect = document.getElementById('formSubItemSelect');
+        const formMinInput = document.getElementById('formMinInput');
+        const formMaxInput = document.getElementById('formMaxInput');
+        const formCountInput = document.getElementById('formCountInput');
+        const formRangeBadge = document.getElementById('formRangeBadge');
+        const addedConfigsWrapper = document.getElementById('addedConfigsWrapper');
+        const addedConfigsList = document.getElementById('addedConfigsList');
+        const addedConfigsCountLabel = document.getElementById('addedConfigsCountLabel');
+
         const subStatsBadge = document.getElementById('subStatsBadge');
-        const minInput = document.getElementById('minInput');
-        const maxInput = document.getElementById('maxInput');
-        const countInput = document.getElementById('countInput');
         const sortToggle = document.getElementById('sortToggle');
         const sortLabel = document.getElementById('sortLabel');
-        const rangeInfoBadge = document.getElementById('rangeInfoBadge');
         const errorBox = document.getElementById('errorBox');
         const errorMessage = document.getElementById('errorMessage');
         const resultContainer = document.getElementById('resultContainer');
@@ -1099,7 +922,7 @@
         const floatingTopBtn = document.getElementById('floatingTopBtn');
 
         // ==========================================
-        // 2. 초기화 및 데이터 정규화 (배속 옵션: 0.5, 1, 1.25, 1.5, 1.75, 2)
+        // 2. 유틸리티 및 초기화
         // ==========================================
         function parseTimeInputToSeconds(val) {
             if (val === null || val === undefined) return null;
@@ -1201,25 +1024,17 @@
             loadHistoryFromStorage();
             loadPlaylistTracks();
 
-            populateCategorySelect();
+            initFormSelection();
+            renderAddedConfigsList();
             renderPlaylistTrackList();
             switchPlayerTab('exam');
             updateFloatingTopVisibility();
 
-            [minInput, maxInput, countInput].forEach(input => {
-                input.addEventListener('input', () => {
-                    updateRangeBadge();
-                    hideError();
-                });
-                input.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') startDraw(false);
-                });
-            });
-
             sortToggle.addEventListener('change', () => {
                 sortLabel.textContent = sortToggle.checked ? '오름차순 정렬' : '추첨 순서대로 보기';
-                if (currentDrawOrder.length > 0 && !isAnimating) {
-                    renderNumbers(getDisplayNumbers(), false);
+                if (currentResultGroups.length > 0 && !isAnimating) {
+                    applySortToResultGroups();
+                    renderResultGroups(false);
                 }
             });
         });
@@ -1358,7 +1173,281 @@
         }
 
         // ==========================================
-        // 3. 통합 탭 멀티플레이어 엔진 (심사 영상 & 연습 재생목록)
+        // 3. 단일 입력 폼 & '추가' 버튼 다중 설정 목록 관리
+        // ==========================================
+        function initFormSelection(preferredCatId = null, preferredSubId = null) {
+            let initCatId = preferredCatId;
+            let initSubId = preferredSubId;
+
+            if (!initCatId) {
+                try {
+                    const last = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST_SELECTION));
+                    if (last) {
+                        initCatId = last.catId;
+                        initSubId = last.subId;
+                    }
+                } catch (e) {}
+            }
+
+            populateFormCategories(initCatId);
+            populateFormSubItems(formCategorySelect.value, initSubId);
+            applySubItemDefaultsToForm();
+        }
+
+        function populateFormCategories(selectedCatId = null) {
+            formCategorySelect.innerHTML = '';
+            curriculumData.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat.id;
+                opt.textContent = cat.name;
+                formCategorySelect.appendChild(opt);
+            });
+            if (selectedCatId && curriculumData.some(c => c.id === selectedCatId)) {
+                formCategorySelect.value = selectedCatId;
+            }
+        }
+
+        function populateFormSubItems(catId, selectedSubId = null) {
+            const category = curriculumData.find(c => c.id === catId) || curriculumData[0];
+            formSubItemSelect.innerHTML = '';
+            const items = category?.items || [];
+
+            if (items.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = '(세부 항목 없음)';
+                formSubItemSelect.appendChild(opt);
+                return;
+            }
+
+            items.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = item.name;
+                formSubItemSelect.appendChild(opt);
+            });
+
+            if (selectedSubId && items.some(i => i.id === selectedSubId)) {
+                formSubItemSelect.value = selectedSubId;
+            }
+        }
+
+        function applySubItemDefaultsToForm() {
+            const category = curriculumData.find(c => c.id === formCategorySelect.value) || curriculumData[0];
+            const subItem = category?.items?.find(i => i.id === formSubItemSelect.value) || category?.items?.[0];
+
+            if (subItem) {
+                formMinInput.value = subItem.min;
+                formMaxInput.value = subItem.max;
+                const defaultCnt = subItem.defaultCount || Math.min(3, subItem.max - subItem.min + 1);
+                formCountInput.value = defaultCnt;
+            } else {
+                formMinInput.value = 1;
+                formMaxInput.value = 15;
+                formCountInput.value = 5;
+            }
+
+            updateFormBadgeAndStats();
+        }
+
+        function handleFormCategoryChange(newCatId) {
+            populateFormSubItems(newCatId);
+            applySubItemDefaultsToForm();
+            try {
+                localStorage.setItem(STORAGE_KEYS.LAST_SELECTION, JSON.stringify({ catId: formCategorySelect.value, subId: formSubItemSelect.value }));
+            } catch (e) {}
+            hideError();
+        }
+
+        function handleFormSubItemChange() {
+            applySubItemDefaultsToForm();
+            try {
+                localStorage.setItem(STORAGE_KEYS.LAST_SELECTION, JSON.stringify({ catId: formCategorySelect.value, subId: formSubItemSelect.value }));
+            } catch (e) {}
+            hideError();
+        }
+
+        function handleFormNumberChange() {
+            updateFormBadgeAndStats();
+            hideError();
+        }
+
+        function getCurrentFormContext() {
+            const catId = formCategorySelect.value || 'CUSTOM';
+            const subId = formSubItemSelect.value || 'CUSTOM';
+            const category = curriculumData.find(c => c.id === catId);
+            const subItem = category?.items?.find(i => i.id === subId);
+            return {
+                catId,
+                catName: category ? category.name : '사용자 지정',
+                subId,
+                subName: subItem ? subItem.name : '직접 입력'
+            };
+        }
+
+        function validateFormValues() {
+            const ctx = getCurrentFormContext();
+            if (formMinInput.value === '' || formMaxInput.value === '' || formCountInput.value === '') {
+                return { valid: false, msg: '시작 번호, 종료 번호, 추첨 개수를 모두 입력해 주세요.' };
+            }
+            const min = Number(formMinInput.value);
+            const max = Number(formMaxInput.value);
+            const count = Number(formCountInput.value);
+
+            if (!Number.isInteger(min) || !Number.isInteger(max) || !Number.isInteger(count)) {
+                return { valid: false, msg: '시작 번호, 종료 번호, 추첨 개수는 모두 정수여야 합니다.' };
+            }
+            if (min > max) {
+                return { valid: false, msg: `시작 번호(${min})가 종료 번호(${max})보다 클 수 없습니다.` };
+            }
+            if (count < 1) {
+                return { valid: false, msg: '추첨 개수는 최소 1개 이상이어야 합니다.' };
+            }
+            const totalAvailable = max - min + 1;
+            if (count > totalAvailable) {
+                return { valid: false, msg: `범위(${min}~${max}) 내 총 ${totalAvailable}개보다 많이 뽑을 수 없습니다.` };
+            }
+            if (count > 500) {
+                return { valid: false, msg: '한 항목당 최대 500개까지 추첨할 수 있습니다.' };
+            }
+            return { valid: true, ctx, min, max, count, totalAvailable };
+        }
+
+        function updateFormBadgeAndStats() {
+            const ctx = getCurrentFormContext();
+
+            const minNum = Number(formMinInput.value);
+            const maxNum = Number(formMaxInput.value);
+            if (formMinInput.value !== '' && formMaxInput.value !== '' && !isNaN(minNum) && !isNaN(maxNum) && maxNum >= minNum) {
+                formRangeBadge.textContent = `총 ${(maxNum - minNum + 1).toLocaleString()}개`;
+                formRangeBadge.className = 'text-[10px] font-bold text-amber-700 bg-amber-100/90 px-1.5 py-0.5 rounded';
+            } else {
+                formRangeBadge.textContent = '범위 확인';
+                formRangeBadge.className = 'text-[10px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded';
+            }
+
+            // 성공/실패 및 실패 복습 집계
+            const targetPrefixes = new Set([`${ctx.catId.toUpperCase()}::${ctx.subId.toUpperCase()}::`]);
+            addedConfigs.forEach(cfg => {
+                targetPrefixes.add(`${cfg.catId.toUpperCase()}::${cfg.subId.toUpperCase()}::`);
+            });
+
+            let passCount = 0;
+            let failCount = 0;
+            Object.entries(moveOutcomesMap).forEach(([k, status]) => {
+                if (Array.from(targetPrefixes).some(prefix => k.startsWith(prefix))) {
+                    if (status === 'pass') passCount++;
+                    else if (status === 'fail') failCount++;
+                }
+            });
+
+            subStatsBadge.innerHTML = `<span class="text-emerald-700">성공 ${passCount}</span> · <span class="text-rose-600">실패 ${failCount}</span>`;
+
+            if (failCount > 0) {
+                retryFailedBtn.classList.remove('hidden');
+                retryFailedText.textContent = `실패 복습 (${failCount})`;
+            } else {
+                retryFailedBtn.classList.add('hidden');
+            }
+        }
+
+        function addConfiguredItem() {
+            if (isAnimating) return;
+            const check = validateFormValues();
+            if (!check.valid) {
+                showError(check.msg);
+                return;
+            }
+            hideError();
+
+            addedConfigs.push({
+                id: 'cfg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                catId: check.ctx.catId,
+                catName: check.ctx.catName,
+                subId: check.ctx.subId,
+                subName: check.ctx.subName,
+                min: check.min,
+                max: check.max,
+                count: check.count
+            });
+
+            renderAddedConfigsList();
+            updateFormBadgeAndStats();
+            showToast('설정이 목록에 추가되었습니다.');
+        }
+
+        function removeAddedConfig(id) {
+            if (isAnimating) return;
+            addedConfigs = addedConfigs.filter(item => item.id !== id);
+            renderAddedConfigsList();
+            updateFormBadgeAndStats();
+        }
+
+        function renderAddedConfigsList() {
+            if (addedConfigs.length === 0) {
+                addedConfigsWrapper.classList.add('hidden');
+                addedConfigsList.innerHTML = '';
+                return;
+            }
+
+            addedConfigsWrapper.classList.remove('hidden');
+            addedConfigsCountLabel.textContent = `${addedConfigs.length}개`;
+            addedConfigsList.innerHTML = '';
+
+            addedConfigs.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50/60 border border-amber-200/80 text-xs';
+                row.innerHTML = `
+                    <span class="font-bold text-slate-800 truncate">
+                        ${item.catName}/${item.subName}/숫자 범위: ${item.min}~${item.max}/추첨 개수: ${item.count}개
+                    </span>
+                    <button type="button" onclick="removeAddedConfig('${item.id}')" title="삭제" aria-label="삭제"
+                            class="w-6 h-6 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 flex items-center justify-center shrink-0 transition font-bold">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                `;
+                addedConfigsList.appendChild(row);
+            });
+        }
+
+        function getMoveKey(catId, subId, num) {
+            return `${String(catId).trim().toUpperCase()}::${String(subId).trim().toUpperCase()}::${num}`;
+        }
+
+        function getFailedGroups() {
+            const sourceList = addedConfigs.length > 0
+                ? addedConfigs.map(c => ({ catId: c.catId, catName: c.catName, subId: c.subId, subName: c.subName }))
+                : [getCurrentFormContext()];
+
+            const groups = [];
+            sourceList.forEach((ctx, idx) => {
+                const prefix = `${ctx.catId.toUpperCase()}::${ctx.subId.toUpperCase()}::`;
+                const failedNums = [];
+                Object.entries(moveOutcomesMap).forEach(([k, status]) => {
+                    if (k.startsWith(prefix) && status === 'fail') {
+                        const num = parseInt(k.slice(prefix.length), 10);
+                        if (!isNaN(num)) failedNums.push(num);
+                    }
+                });
+                const uniqueFailed = [...new Set(failedNums)].sort((a, b) => a - b);
+                if (uniqueFailed.length > 0) {
+                    groups.push({
+                        groupId: `fail_grp_${idx}`,
+                        ctx,
+                        min: Math.min(...uniqueFailed),
+                        max: Math.max(...uniqueFailed),
+                        count: uniqueFailed.length,
+                        drawOrder: shuffleArray(uniqueFailed),
+                        displayNumbers: [],
+                        onlyFailed: true
+                    });
+                }
+            });
+            return groups;
+        }
+
+        // ==========================================
+        // 4. 통합 탭 멀티플레이어 엔진
         // ==========================================
         function formatSecondsLabel(sec) {
             if (sec === null || sec === undefined || isNaN(sec)) return '끝';
@@ -1722,10 +1811,10 @@
         }
 
         // ==========================================
-        // 4. 탭 1(심사 번호) & 탭 2(연습 재생목록) 액션
+        // 5. 탭 1(심사 번호) & 탭 2(연습 재생목록) 액션
         // ==========================================
         function selectExamMoveInUnifiedPlayer(num, customCtx = null) {
-            const ctx = customCtx || getCurrentContextInfo();
+            const ctx = customCtx || getCurrentFormContext();
             const key = getMoveKey(ctx.catId, ctx.subId, num);
             activeExamTarget = { ...ctx, num, key };
 
@@ -1736,8 +1825,8 @@
                 loadActiveMediaIntoUnifiedPlayer(true);
             }
 
-            if (currentNumbers.length > 0 && !isAnimating) {
-                renderNumbers(currentNumbers, false);
+            if (currentResultGroups.length > 0 && !isAnimating) {
+                renderResultGroups(false);
             }
 
             scrollToUnifiedPlayer();
@@ -1759,11 +1848,11 @@
             getExamMoveConfig(activeExamTarget.key);
             saveVideoUrls();
             saveExamSettings();
-            updateSubItemBadges();
+            updateFormBadgeAndStats();
             loadActiveMediaIntoUnifiedPlayer(true);
 
-            if (currentNumbers.length > 0 && !isAnimating) {
-                renderNumbers(currentNumbers, false);
+            if (currentResultGroups.length > 0 && !isAnimating) {
+                renderResultGroups(false);
             }
             showToast(`${activeExamTarget.num}번 시범 영상 URL이 저장되었습니다.`);
         }
@@ -1773,11 +1862,11 @@
             delete videoUrlsMap[activeExamTarget.key];
             saveVideoUrls();
             document.getElementById('examYoutubeUrlInput').value = '';
-            updateSubItemBadges();
+            updateFormBadgeAndStats();
             loadActiveMediaIntoUnifiedPlayer(false);
 
-            if (currentNumbers.length > 0 && !isAnimating) {
-                renderNumbers(currentNumbers, false);
+            if (currentResultGroups.length > 0 && !isAnimating) {
+                renderResultGroups(false);
             }
             showToast(`${activeExamTarget.num}번 영상 URL이 삭제되었습니다.`);
         }
@@ -1928,204 +2017,7 @@
         }
 
         // ==========================================
-        // 5. 2단 Select 연동 및 소분류 통계
-        // ==========================================
-        function populateCategorySelect(selectCatId = null, selectSubId = null) {
-            let targetCatId = selectCatId;
-            let targetSubId = selectSubId;
-
-            if (!targetCatId) {
-                try {
-                    const last = JSON.parse(localStorage.getItem(STORAGE_KEYS.LAST_SELECTION));
-                    if (last) {
-                        targetCatId = last.catId;
-                        targetSubId = last.subId;
-                    }
-                } catch (e) {}
-            }
-
-            categorySelect.innerHTML = '';
-            curriculumData.forEach(cat => {
-                const opt = document.createElement('option');
-                opt.value = cat.id;
-                opt.textContent = cat.name;
-                categorySelect.appendChild(opt);
-            });
-
-            if (targetCatId && curriculumData.some(c => c.id === targetCatId)) {
-                categorySelect.value = targetCatId;
-            }
-
-            populateSubItemSelect(targetSubId);
-        }
-
-        function populateSubItemSelect(targetSubId = null) {
-            const catId = categorySelect.value;
-            const category = curriculumData.find(c => c.id === catId);
-
-            subItemSelect.innerHTML = '';
-            if (!category || !category.items || category.items.length === 0) {
-                const opt = document.createElement('option');
-                opt.value = '';
-                opt.textContent = '(등록된 세부 항목 없음)';
-                subItemSelect.appendChild(opt);
-                updateSubItemBadges();
-                return;
-            }
-
-            category.items.forEach(item => {
-                const opt = document.createElement('option');
-                opt.value = item.id;
-                opt.textContent = item.name;
-                subItemSelect.appendChild(opt);
-            });
-
-            if (targetSubId && category.items.some(i => i.id === targetSubId)) {
-                subItemSelect.value = targetSubId;
-            }
-
-            applySelectedSubItemRange();
-        }
-
-        function handleCategoryChange() {
-            populateSubItemSelect();
-            hideError();
-        }
-
-        function handleSubItemChange() {
-            applySelectedSubItemRange();
-            hideError();
-        }
-
-        function applySelectedSubItemRange() {
-            const catId = categorySelect.value;
-            const subId = subItemSelect.value;
-            const category = curriculumData.find(c => c.id === catId);
-            const subItem = category?.items?.find(i => i.id === subId);
-            const defaultLabel = document.getElementById('currentSubDefaultLabel');
-            const saveDefaultBtn = document.getElementById('saveSubDefaultBtn');
-
-            if (subItem) {
-                const safeCount = subItem.defaultCount || Math.min(3, subItem.max - subItem.min + 1);
-                minInput.value = subItem.min;
-                maxInput.value = subItem.max;
-                countInput.value = safeCount;
-                updateRangeBadge();
-
-                if (defaultLabel) defaultLabel.textContent = `${subItem.min} ~ ${subItem.max}번 (${safeCount}개)`;
-                if (saveDefaultBtn) {
-                    saveDefaultBtn.disabled = false;
-                    saveDefaultBtn.classList.remove('opacity-50', 'pointer-events-none');
-                }
-                try {
-                    localStorage.setItem(STORAGE_KEYS.LAST_SELECTION, JSON.stringify({ catId, subId }));
-                } catch (e) {}
-            } else {
-                if (defaultLabel) defaultLabel.textContent = '등록된 소분류 없음';
-                if (saveDefaultBtn) {
-                    saveDefaultBtn.disabled = true;
-                    saveDefaultBtn.classList.add('opacity-50', 'pointer-events-none');
-                }
-            }
-            updateSubItemBadges();
-        }
-
-        function saveCurrentRangeAsSubDefault() {
-            const catId = categorySelect.value;
-            const subId = subItemSelect.value;
-            const category = curriculumData.find(c => c.id === catId);
-            const subItem = category?.items?.find(i => i.id === subId);
-            if (!subItem) return;
-
-            const min = parseInt(minInput.value, 10);
-            const max = parseInt(maxInput.value, 10);
-            const count = parseInt(countInput.value, 10);
-
-            if (isNaN(min) || isNaN(max) || min > max) {
-                showToast('시작 번호가 종료 번호보다 클 수 없습니다.', 'fa-solid fa-circle-exclamation text-rose-400');
-                return;
-            }
-
-            const maxAvailable = max - min + 1;
-            const validCount = (!isNaN(count) && count >= 1 && count <= maxAvailable) ? count : Math.min(3, maxAvailable);
-
-            subItem.min = min;
-            subItem.max = max;
-            subItem.defaultCount = validCount;
-            countInput.value = validCount;
-
-            saveCurriculum();
-            applySelectedSubItemRange();
-            showToast(`'${category.name} > ${subItem.name}' 기본값이 저장되었습니다.`);
-        }
-
-        function getCurrentContextInfo() {
-            const catId = categorySelect.value;
-            const subId = subItemSelect.value;
-            const category = curriculumData.find(c => c.id === catId);
-            const subItem = category?.items?.find(i => i.id === subId);
-            return {
-                catId: catId || 'CUSTOM',
-                catName: category ? category.name : '사용자 지정',
-                subId: subId || 'CUSTOM',
-                subName: subItem ? subItem.name : '직접 입력'
-            };
-        }
-
-        function getMoveKey(catId, subId, num) {
-            return `${String(catId).trim().toUpperCase()}::${String(subId).trim().toUpperCase()}::${num}`;
-        }
-
-        function getFailedNumbersInCurrentSub() {
-            const ctx = getCurrentContextInfo();
-            const prefix = `${ctx.catId.toUpperCase()}::${ctx.subId.toUpperCase()}::`;
-            const failedNums = [];
-            Object.entries(moveOutcomesMap).forEach(([k, status]) => {
-                if (k.startsWith(prefix) && status === 'fail') {
-                    const num = parseInt(k.slice(prefix.length), 10);
-                    if (!isNaN(num)) failedNums.push(num);
-                }
-            });
-            return failedNums.sort((a, b) => a - b);
-        }
-
-        function updateSubItemBadges() {
-            const ctx = getCurrentContextInfo();
-            const prefix = `${ctx.catId.toUpperCase()}::${ctx.subId.toUpperCase()}::`;
-
-            let videoCount = 0;
-            Object.entries(videoUrlsMap).forEach(([k, url]) => {
-                if (k.startsWith(prefix) && url && url.trim() !== '') videoCount++;
-            });
-
-            if (videoCount > 0) {
-                savedMediaCountBadge.innerHTML = `<i class="fa-solid fa-film mr-0.5"></i> 영상 ${videoCount}개`;
-                savedMediaCountBadge.classList.remove('hidden');
-            } else {
-                savedMediaCountBadge.classList.add('hidden');
-            }
-
-            let passCount = 0;
-            let failCount = 0;
-            Object.entries(moveOutcomesMap).forEach(([k, status]) => {
-                if (k.startsWith(prefix)) {
-                    if (status === 'pass') passCount++;
-                    else if (status === 'fail') failCount++;
-                }
-            });
-
-            subStatsBadge.innerHTML = `<span class="text-emerald-700">성공 ${passCount}</span> · <span class="text-rose-600">실패 ${failCount}</span>`;
-
-            if (failCount > 0) {
-                retryFailedBtn.classList.remove('hidden');
-                retryFailedText.textContent = `실패 복습 (${failCount})`;
-            } else {
-                retryFailedBtn.classList.add('hidden');
-            }
-        }
-
-        // ==========================================
-        // 6. 효과음 & 무작위 번호 추첨 엔진
+        // 6. 효과음 & 그룹별 무작위 추첨 엔진
         // ==========================================
         function initAudioContext() {
             if (!audioCtx) {
@@ -2230,50 +2122,6 @@
             }
         }
 
-        function updateRangeBadge() {
-            const min = parseInt(minInput.value, 10);
-            const max = parseInt(maxInput.value, 10);
-            if (!isNaN(min) && !isNaN(max) && max >= min) {
-                const total = max - min + 1;
-                rangeInfoBadge.textContent = `총 ${total.toLocaleString()}개`;
-                rangeInfoBadge.className = 'text-[10px] font-bold text-amber-700 bg-amber-100/80 px-1.5 py-0.5 rounded';
-            } else {
-                rangeInfoBadge.textContent = '범위 오류';
-                rangeInfoBadge.className = 'text-[10px] font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded';
-            }
-        }
-
-        function validateInputs() {
-            const minVal = minInput.value.trim();
-            const maxVal = maxInput.value.trim();
-            const countVal = countInput.value.trim();
-
-            if (minVal === '' || maxVal === '' || countVal === '') {
-                return { valid: false, msg: '시작 번호, 끝 번호, 연습할 개수를 모두 입력해 주세요.' };
-            }
-            const min = Number(minVal);
-            const max = Number(maxVal);
-            const count = Number(countVal);
-
-            if (!Number.isInteger(min) || !Number.isInteger(max) || !Number.isInteger(count)) {
-                return { valid: false, msg: '모든 입력값은 정수여야 합니다.' };
-            }
-            if (min > max) {
-                return { valid: false, msg: `시작 번호(${min})가 끝 번호(${max})보다 클 수 없습니다.` };
-            }
-            if (count < 1) {
-                return { valid: false, msg: '연습할 개수는 최소 1개 이상이어야 합니다.' };
-            }
-            const totalAvailable = max - min + 1;
-            if (count > totalAvailable) {
-                return { valid: false, msg: `범위(${min}~${max}) 내 총 ${totalAvailable}개보다 많이 뽑을 수 없습니다.` };
-            }
-            if (count > 500) {
-                return { valid: false, msg: '한 번에 추첨할 수 있는 최대 개수는 500개입니다.' };
-            }
-            return { valid: true, min, max, count };
-        }
-
         function showError(msg) {
             errorMessage.textContent = msg;
             errorBox.classList.remove('hidden', 'animate-shake');
@@ -2316,8 +2164,13 @@
             return Math.floor(Math.random() * maxExclusive);
         }
 
-        function getDisplayNumbers() {
-            return sortToggle.checked ? [...currentDrawOrder].sort((a, b) => a - b) : [...currentDrawOrder];
+        function applySortToResultGroups() {
+            const asc = sortToggle.checked;
+            currentResultGroups.forEach(grp => {
+                grp.displayNumbers = asc
+                    ? [...grp.drawOrder].sort((a, b) => a - b)
+                    : [...grp.drawOrder];
+            });
         }
 
         function getBallColorClass(num) {
@@ -2337,7 +2190,7 @@
                 drawBtnIcon.className = 'fa-solid fa-wand-magic-sparkles';
                 drawBtnText.textContent = '심사 번호 추첨하기';
                 drawingStatusBadge.classList.add('hidden');
-                copyBtn.disabled = currentNumbers.length === 0;
+                copyBtn.disabled = currentResultGroups.length === 0;
                 clickHintBanner.classList.remove('hidden');
             }
         }
@@ -2345,94 +2198,143 @@
         function startDraw(onlyFailed = false) {
             if (isAnimating) return;
 
-            const ctx = getCurrentContextInfo();
-            let min, max, count, drawn;
-
+            let groups = [];
             if (onlyFailed) {
-                const failedPool = getFailedNumbersInCurrentSub();
-                if (failedPool.length === 0) {
-                    showToast('현재 소분류에 실패로 기록된 동작이 없습니다.');
+                groups = getFailedGroups();
+                if (groups.length === 0) {
+                    showToast('선택된 과목·소분류에 실패로 기록된 동작이 없습니다.');
                     return;
                 }
-                hideError();
-                stopPlayingVideoForDraw();
-                initAudioContext();
-                min = Math.min(...failedPool);
-                max = Math.max(...failedPool);
-                count = failedPool.length;
-                drawn = shuffleArray(failedPool);
             } else {
-                const validation = validateInputs();
-                if (!validation.valid) {
-                    showError(validation.msg);
-                    return;
+                let targetItems = [];
+                if (addedConfigs.length > 0) {
+                    targetItems = addedConfigs;
+                } else {
+                    const check = validateFormValues();
+                    if (!check.valid) {
+                        showError(check.msg);
+                        return;
+                    }
+                    targetItems = [{
+                        catId: check.ctx.catId,
+                        catName: check.ctx.catName,
+                        subId: check.ctx.subId,
+                        subName: check.ctx.subName,
+                        min: check.min,
+                        max: check.max,
+                        count: check.count
+                    }];
                 }
-                hideError();
-                stopPlayingVideoForDraw();
-                initAudioContext();
-                ({ min, max, count } = validation);
-                drawn = generateUniqueNumbers(min, max, count);
+
+                groups = targetItems.map((item, idx) => ({
+                    groupId: `grp_${idx}_${Date.now()}`,
+                    ctx: {
+                        catId: item.catId,
+                        catName: item.catName,
+                        subId: item.subId,
+                        subName: item.subName
+                    },
+                    min: item.min,
+                    max: item.max,
+                    count: item.count,
+                    drawOrder: generateUniqueNumbers(item.min, item.max, item.count),
+                    displayNumbers: [],
+                    onlyFailed: false
+                }));
             }
 
-            currentDrawOrder = drawn;
-            currentBatchOutcomes = {};
-            const displayNums = getDisplayNumbers();
-            currentNumbers = displayNums;
+            hideError();
+            stopPlayingVideoForDraw();
+            initAudioContext();
 
-            const modePrefix = onlyFailed ? '[실패복습] ' : '';
-            resultMeta.textContent = `${modePrefix}${ctx.catName} > ${ctx.subName} · ${count}개`;
+            currentResultGroups = groups;
+            applySortToResultGroups();
+
+            const totalDrawnCount = currentResultGroups.reduce((sum, g) => sum + g.displayNumbers.length, 0);
+            const prefixLabel = onlyFailed ? '[실패복습] ' : '';
+            resultMeta.textContent = `${prefixLabel}${currentResultGroups.length}개 항목 · 총 ${totalDrawnCount}개`;
             resultMeta.classList.remove('hidden');
 
             if (animSpeed === 'instant') {
-                renderNumbers(displayNums, false);
+                renderResultGroups(false);
                 clickHintBanner.classList.remove('hidden');
                 copyBtn.disabled = false;
                 playFanfareSound();
-                addHistoryRecord(displayNums, min, max, count, ctx, onlyFailed);
+                addHistoryRecord(currentResultGroups, onlyFailed);
                 return;
             }
 
-            runRollingDrawAnimation(displayNums, min, max, count, ctx, onlyFailed);
+            runRollingGroupAnimation(currentResultGroups, onlyFailed);
         }
 
-        function runRollingDrawAnimation(finalNumbers, min, max, count, ctx, onlyFailed) {
+        function runRollingGroupAnimation(groups, onlyFailed) {
             setDrawingUIState(true);
             resultContainer.innerHTML = '';
             resultContainer.classList.remove('border-dashed');
             resultContainer.classList.add('border-solid', 'bg-slate-50');
 
-            const isMany = finalNumbers.length > 20;
+            const totalDrawnCount = groups.reduce((sum, g) => sum + g.displayNumbers.length, 0);
+            const isMany = totalDrawnCount > 20;
             const sizeClasses = isMany ? 'w-12 h-12 text-sm' : 'w-14 h-14 sm:w-16 sm:h-16 text-lg sm:text-xl';
 
             const isFast = animSpeed === 'fast';
-            const totalCount = finalNumbers.length;
-
-            let initialRollMs = isFast ? 220 : 520;
-            let stepDelayMs = isFast ? 140 : 340;
-            if (totalCount > 15) {
-                initialRollMs = isFast ? 150 : 300;
-                stepDelayMs = Math.max(35, Math.floor((isFast ? 1200 : 2500) / totalCount));
+            let initialRollMs = isFast ? 200 : 480;
+            let stepDelayMs = isFast ? 120 : 280;
+            if (totalDrawnCount > 15) {
+                initialRollMs = isFast ? 140 : 260;
+                stepDelayMs = Math.max(30, Math.floor((isFast ? 1100 : 2200) / totalDrawnCount));
             }
             const tickIntervalMs = isFast ? 45 : 55;
 
-            const slotElements = finalNumbers.map(() => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'flex flex-col items-center gap-1.5 p-2';
-                const div = document.createElement('div');
-                div.className = `rolling-ball rounded-full flex items-center justify-center font-extrabold select-none transition-colors ${sizeClasses}`;
-                div.textContent = min + getSecureRandomInt(max - min + 1);
-                wrapper.appendChild(div);
-                resultContainer.appendChild(wrapper);
-                return { wrapper, ball: div, locked: false };
+            const allSlots = [];
+
+            groups.forEach((grp, gIdx) => {
+                const section = document.createElement('div');
+                section.className = 'p-3 rounded-xl bg-white border border-slate-200/90 space-y-2.5';
+
+                const header = document.createElement('div');
+                header.className = 'flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100';
+                header.innerHTML = `
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+                        <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-300 text-[11px]">그룹 ${gIdx + 1}</span>
+                        <span>${grp.ctx.catName} &gt; ${grp.ctx.subName}</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-500">범위 ${grp.min}~${grp.max} · ${grp.displayNumbers.length}개</span>
+                `;
+                section.appendChild(header);
+
+                const ballsRow = document.createElement('div');
+                ballsRow.className = 'flex flex-wrap items-start justify-center gap-2';
+                section.appendChild(ballsRow);
+                resultContainer.appendChild(section);
+
+                grp.displayNumbers.forEach((targetNum, nIdx) => {
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'flex flex-col items-center gap-1.5 p-1.5';
+                    const div = document.createElement('div');
+                    div.className = `rolling-ball rounded-full flex items-center justify-center font-extrabold select-none transition-colors ${sizeClasses}`;
+                    div.textContent = grp.min + getSecureRandomInt(grp.max - grp.min + 1);
+                    wrapper.appendChild(div);
+                    ballsRow.appendChild(wrapper);
+
+                    allSlots.push({
+                        grp,
+                        targetNum,
+                        nIdx,
+                        wrapper,
+                        ball: div,
+                        locked: false
+                    });
+                });
             });
 
             let tickCounter = 0;
             const rollInterval = setInterval(() => {
                 let anyUnlocked = false;
-                slotElements.forEach(item => {
+                allSlots.forEach(item => {
                     if (!item.locked) {
                         anyUnlocked = true;
-                        item.ball.textContent = min + getSecureRandomInt(max - min + 1);
+                        item.ball.textContent = item.grp.min + getSecureRandomInt(item.grp.max - item.grp.min + 1);
                     }
                 });
                 if (anyUnlocked) {
@@ -2441,40 +2343,69 @@
                 }
             }, tickIntervalMs);
 
-            finalNumbers.forEach((targetNum, idx) => {
+            allSlots.forEach((slotItem, idx) => {
                 const lockDelay = initialRollMs + idx * stepDelayMs;
                 setTimeout(() => {
-                    const item = slotElements[idx];
-                    item.locked = true;
-                    const interactiveNode = createInteractiveBallCard(targetNum, sizeClasses, true, ctx);
-                    item.wrapper.replaceWith(interactiveNode);
+                    slotItem.locked = true;
+                    const interactiveNode = createInteractiveBallCard(slotItem.targetNum, sizeClasses, true, slotItem.grp.ctx);
+                    slotItem.wrapper.replaceWith(interactiveNode);
                     playPopSound(idx);
 
-                    if (idx === totalCount - 1) {
+                    if (idx === allSlots.length - 1) {
                         clearInterval(rollInterval);
                         setTimeout(() => {
                             playFanfareSound();
                             setDrawingUIState(false);
-                            addHistoryRecord(finalNumbers, min, max, count, ctx, onlyFailed);
+                            addHistoryRecord(groups, onlyFailed);
                         }, 180);
                     }
                 }, lockDelay);
             });
         }
 
-        function renderNumbers(numbers, animate = false) {
-            currentNumbers = numbers;
+        function renderResultGroups(animate = false) {
             resultContainer.innerHTML = '';
             resultContainer.classList.remove('border-dashed');
             resultContainer.classList.add('border-solid', 'bg-slate-50');
 
-            const ctx = getCurrentContextInfo();
-            const isMany = numbers.length > 20;
+            if (!currentResultGroups || currentResultGroups.length === 0) {
+                resultContainer.innerHTML = `
+                    <div class="text-center text-slate-400 py-5 w-full">
+                        <p class="text-xs sm:text-sm font-medium text-slate-500">추첨된 번호가 없습니다.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const totalDrawnCount = currentResultGroups.reduce((sum, g) => sum + g.displayNumbers.length, 0);
+            const isMany = totalDrawnCount > 20;
             const sizeClasses = isMany ? 'w-12 h-12 text-sm' : 'w-14 h-14 sm:w-16 sm:h-16 text-lg sm:text-xl';
 
-            numbers.forEach(num => {
-                const card = createInteractiveBallCard(num, sizeClasses, animate, ctx);
-                resultContainer.appendChild(card);
+            currentResultGroups.forEach((grp, gIdx) => {
+                const section = document.createElement('div');
+                section.className = 'p-3 rounded-xl bg-white border border-slate-200/90 space-y-2.5';
+
+                const header = document.createElement('div');
+                header.className = 'flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100';
+                header.innerHTML = `
+                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+                        <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-300 text-[11px]">그룹 ${gIdx + 1}</span>
+                        <span>${grp.ctx.catName} &gt; ${grp.ctx.subName}</span>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-500">범위 ${grp.min}~${grp.max} · ${grp.displayNumbers.length}개</span>
+                `;
+                section.appendChild(header);
+
+                const ballsRow = document.createElement('div');
+                ballsRow.className = 'flex flex-wrap items-start justify-center gap-2';
+
+                grp.displayNumbers.forEach(num => {
+                    const card = createInteractiveBallCard(num, sizeClasses, animate, grp.ctx);
+                    ballsRow.appendChild(card);
+                });
+
+                section.appendChild(ballsRow);
+                resultContainer.appendChild(section);
             });
         }
 
@@ -2498,7 +2429,7 @@
             const ballBtn = document.createElement('button');
             ballBtn.type = 'button';
             ballBtn.onclick = () => selectExamMoveInUnifiedPlayer(num, ctx);
-            ballBtn.title = `${num}번 시범 영상 재생`;
+            ballBtn.title = `[${ctx.catName} > ${ctx.subName}] ${num}번 시범 영상 재생`;
             ballBtn.className = 'group relative flex flex-col items-center focus:outline-none cursor-pointer';
 
             const colorClass = getBallColorClass(num);
@@ -2549,27 +2480,29 @@
             const key = getMoveKey(ctx.catId, ctx.subId, num);
             if (moveOutcomesMap[key] === status) {
                 delete moveOutcomesMap[key];
-                delete currentBatchOutcomes[num];
             } else {
                 moveOutcomesMap[key] = status;
-                currentBatchOutcomes[num] = status;
             }
             saveOutcomes();
-            updateSubItemBadges();
+            updateFormBadgeAndStats();
 
             if (historyData.length > 0) {
                 const latest = historyData[0];
-                if (latest.ctx && latest.ctx.catId === ctx.catId && latest.ctx.subId === ctx.subId && latest.numbers.includes(num)) {
-                    latest.outcomes = latest.outcomes || {};
-                    if (moveOutcomesMap[key]) latest.outcomes[num] = moveOutcomesMap[key];
-                    else delete latest.outcomes[num];
+                if (Array.isArray(latest.groups)) {
+                    latest.groups.forEach(g => {
+                        if (g.ctx && g.ctx.catId === ctx.catId && g.ctx.subId === ctx.subId && g.numbers.includes(num)) {
+                            g.outcomes = g.outcomes || {};
+                            if (moveOutcomesMap[key]) g.outcomes[num] = moveOutcomesMap[key];
+                            else delete g.outcomes[num];
+                        }
+                    });
                     saveHistoryToStorage();
                     renderHistory();
                 }
             }
 
-            if (currentNumbers.length > 0 && !isAnimating) {
-                renderNumbers(currentNumbers, false);
+            if (currentResultGroups.length > 0 && !isAnimating) {
+                renderResultGroups(false);
             }
 
             if (activeExamTarget && activeExamTarget.key === key) {
@@ -2578,7 +2511,7 @@
         }
 
         // ==========================================
-        // 7. 모달: 과목 및 세부 항목 관리 & 백업/복원
+        // 7. 모달: 설정 (과목 및 세부 항목 관리 / 백업 / 복원)
         // ==========================================
         function openCategoryModal() {
             renderManageHierarchy();
@@ -2595,7 +2528,7 @@
 
         function renderManageHierarchy() {
             const targetSelect = document.getElementById('manageTargetCategorySelect');
-            const prevVal = targetSelect.value || categorySelect.value;
+            const prevVal = targetSelect.value || formCategorySelect.value;
             targetSelect.innerHTML = '';
             curriculumData.forEach(cat => {
                 const opt = document.createElement('option');
@@ -2639,6 +2572,13 @@
             });
         }
 
+        function syncFormAfterCurriculumChange(focusCatId = null, focusSubId = null) {
+            const catId = focusCatId || (curriculumData.some(c => c.id === formCategorySelect.value) ? formCategorySelect.value : curriculumData[0]?.id);
+            populateFormCategories(catId);
+            populateFormSubItems(formCategorySelect.value, focusSubId);
+            applySubItemDefaultsToForm();
+        }
+
         function updateSubItemRange(catId, subId) {
             const category = curriculumData.find(c => c.id === catId);
             const item = category?.items?.find(i => i.id === subId);
@@ -2655,7 +2595,11 @@
             item.defaultCount = (!isNaN(cntVal) && cntVal >= 1 && cntVal <= total) ? cntVal : Math.min(3, total);
 
             saveCurriculum();
-            if (categorySelect.value === catId && subItemSelect.value === subId) applySelectedSubItemRange();
+            if (formCategorySelect.value === catId && formSubItemSelect.value === subId) {
+                applySubItemDefaultsToForm();
+            } else {
+                updateFormBadgeAndStats();
+            }
             showToast('기본 번호 범위가 저장되었습니다.');
         }
 
@@ -2667,7 +2611,7 @@
             curriculumData.push(newCat);
             saveCurriculum();
             input.value = '';
-            populateCategorySelect(newCat.id);
+            syncFormAfterCurriculumChange(newCat.id);
             renderManageHierarchy();
         }
 
@@ -2687,7 +2631,7 @@
             category.items.push(newSub);
             saveCurriculum();
             document.getElementById('newSubItemNameInput').value = '';
-            populateCategorySelect(catId, newSub.id);
+            syncFormAfterCurriculumChange(catId, newSub.id);
             renderManageHierarchy();
         }
 
@@ -2696,7 +2640,7 @@
             if (!category) return;
             category.items = category.items.filter(i => i.id !== subId);
             saveCurriculum();
-            populateCategorySelect(catId);
+            syncFormAfterCurriculumChange(catId);
             renderManageHierarchy();
         }
 
@@ -2704,27 +2648,27 @@
             if (curriculumData.length <= 1) return;
             curriculumData = curriculumData.filter(c => c.id !== catId);
             saveCurriculum();
-            populateCategorySelect();
+            syncFormAfterCurriculumChange();
             renderManageHierarchy();
         }
 
         function resetToDefaultCurriculum() {
             curriculumData = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
             saveCurriculum();
-            populateCategorySelect();
+            syncFormAfterCurriculumChange();
             renderManageHierarchy();
         }
 
         function resetAllOutcomes() {
             moveOutcomesMap = {};
             saveOutcomes();
-            updateSubItemBadges();
-            if (currentNumbers.length > 0 && !isAnimating) renderNumbers(currentNumbers, false);
+            updateFormBadgeAndStats();
+            if (currentResultGroups.length > 0 && !isAnimating) renderResultGroups(false);
         }
 
         function exportAllDataJson() {
             const payload = {
-                version: 7,
+                version: 8,
                 exportedAt: new Date().toISOString(),
                 curriculum: curriculumData,
                 videoUrls: videoUrlsMap,
@@ -2762,7 +2706,7 @@
                         savePlaylistTracks();
                         renderPlaylistTrackList();
                     }
-                    populateCategorySelect();
+                    syncFormAfterCurriculumChange();
                     renderManageHierarchy();
                     syncUnifiedPlayerHeaderAndControls();
                     showToast('백업 데이터를 복원했습니다.');
@@ -2775,16 +2719,18 @@
         }
 
         // ==========================================
-        // 8. 클립보드 복사, 토스트 및 연습 기록 관리
+        // 8. 클립보드 복사, 토스트 및 그룹별 연습 기록 관리
         // ==========================================
         function copyCurrentResult() {
-            if (currentNumbers.length === 0) return;
-            const ctx = getCurrentContextInfo();
-            const formatted = currentNumbers.map(n => {
-                const st = moveOutcomesMap[getMoveKey(ctx.catId, ctx.subId, n)];
-                return st === 'pass' ? `${n}(성공)` : st === 'fail' ? `${n}(실패)` : `${n}`;
-            }).join(', ');
-            copyTextToClipboard(`[${ctx.catName} > ${ctx.subName}] ${formatted}`);
+            if (!currentResultGroups || currentResultGroups.length === 0) return;
+            const lines = currentResultGroups.map((grp, idx) => {
+                const formatted = grp.displayNumbers.map(n => {
+                    const st = moveOutcomesMap[getMoveKey(grp.ctx.catId, grp.ctx.subId, n)];
+                    return st === 'pass' ? `${n}(성공)` : st === 'fail' ? `${n}(실패)` : `${n}`;
+                }).join(', ');
+                return `[${idx + 1}. ${grp.ctx.catName} > ${grp.ctx.subName} (${grp.min}~${grp.max})] ${formatted}`;
+            });
+            copyTextToClipboard(lines.join(' / '));
         }
 
         function copyTextToClipboard(text) {
@@ -2814,20 +2760,27 @@
             }, 2200);
         }
 
-        function addHistoryRecord(numbers, min, max, count, ctx, onlyFailed = false) {
+        function addHistoryRecord(groups, onlyFailed = false) {
             const timeStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            const initialOutcomes = {};
-            numbers.forEach(n => {
-                const st = moveOutcomesMap[getMoveKey(ctx.catId, ctx.subId, n)];
-                if (st) initialOutcomes[n] = st;
+            const serializedGroups = groups.map(grp => {
+                const outcomes = {};
+                grp.displayNumbers.forEach(n => {
+                    const st = moveOutcomesMap[getMoveKey(grp.ctx.catId, grp.ctx.subId, n)];
+                    if (st) outcomes[n] = st;
+                });
+                return {
+                    ctx: { ...grp.ctx },
+                    min: grp.min,
+                    max: grp.max,
+                    numbers: [...grp.displayNumbers],
+                    outcomes
+                };
             });
 
             historyData.unshift({
                 id: Date.now() + Math.random(),
-                numbers: [...numbers],
-                min, max, count, onlyFailed,
-                outcomes: initialOutcomes,
-                ctx: { ...ctx },
+                groups: serializedGroups,
+                onlyFailed,
                 time: timeStr
             });
             if (historyData.length > 50) historyData.pop();
@@ -2860,32 +2813,51 @@
 
             historyData.forEach((item, index) => {
                 const row = document.createElement('div');
-                row.className = 'p-3 rounded-xl bg-slate-50/90 hover:bg-slate-100/80 border border-slate-200/80 transition flex items-center justify-between gap-2';
+                row.className = 'p-3 rounded-xl bg-slate-50/90 hover:bg-slate-100/80 border border-slate-200/80 transition flex items-start justify-between gap-2';
 
-                const ctxObj = item.ctx || getCurrentContextInfo();
-                const ctxLabel = `${ctxObj.catName} > ${ctxObj.subName}`;
-                const safeCtxJson = JSON.stringify(ctxObj).replace(/"/g, '&quot;');
+                const groups = Array.isArray(item.groups) && item.groups.length > 0
+                    ? item.groups
+                    : [{
+                        ctx: item.ctx || { catId: 'CUSTOM', catName: '사용자 지정', subId: 'CUSTOM', subName: '직접 입력' },
+                        min: item.min ?? 1,
+                        max: item.max ?? 15,
+                        numbers: item.numbers || [],
+                        outcomes: item.outcomes || {}
+                    }];
 
-                const badgesHtml = item.numbers.map(num => {
-                    const colorClass = getBallColorClass(num);
-                    const currentStatus = moveOutcomesMap[getMoveKey(ctxObj.catId, ctxObj.subId, num)] || item.outcomes?.[num];
-                    const statusMark = currentStatus === 'pass'
-                        ? '<span class="ml-1 px-1 rounded bg-emerald-600 text-white text-[9px]">O</span>'
-                        : currentStatus === 'fail'
-                            ? '<span class="ml-1 px-1 rounded bg-rose-600 text-white text-[9px]">X</span>'
-                            : '';
-                    return `<button type="button" onclick="selectExamMoveInUnifiedPlayer(${num}, ${safeCtxJson})" class="inline-flex items-center justify-center min-w-[32px] h-7 px-2 rounded-full text-xs font-extrabold shadow-sm hover:scale-105 transition cursor-pointer ${colorClass}">${num}${statusMark}</button>`;
+                const groupsHtml = groups.map((grp, gIdx) => {
+                    const ctxObj = grp.ctx;
+                    const ctxLabel = `${ctxObj.catName} > ${ctxObj.subName} (${grp.min}~${grp.max})`;
+                    const safeCtxJson = JSON.stringify(ctxObj).replace(/"/g, '&quot;');
+
+                    const badgesHtml = (grp.numbers || []).map(num => {
+                        const colorClass = getBallColorClass(num);
+                        const currentStatus = moveOutcomesMap[getMoveKey(ctxObj.catId, ctxObj.subId, num)] || grp.outcomes?.[num];
+                        const statusMark = currentStatus === 'pass'
+                            ? '<span class="ml-1 px-1 rounded bg-emerald-600 text-white text-[9px]">O</span>'
+                            : currentStatus === 'fail'
+                                ? '<span class="ml-1 px-1 rounded bg-rose-600 text-white text-[9px]">X</span>'
+                                : '';
+                        return `<button type="button" onclick="selectExamMoveInUnifiedPlayer(${num}, ${safeCtxJson})" class="inline-flex items-center justify-center min-w-[30px] h-6 px-1.5 rounded-full text-[11px] font-extrabold shadow-sm hover:scale-105 transition cursor-pointer ${colorClass}">${num}${statusMark}</button>`;
+                    }).join('');
+
+                    return `
+                        <div class="space-y-1 ${gIdx > 0 ? 'pt-1.5 border-t border-slate-200/70' : ''}">
+                            <div class="text-[11px] font-bold text-amber-800">${gIdx + 1}. ${ctxLabel}</div>
+                            <div class="flex flex-wrap gap-1">${badgesHtml}</div>
+                        </div>
+                    `;
                 }).join('');
 
                 row.innerHTML = `
-                    <div class="space-y-1 flex-1 min-w-0">
+                    <div class="space-y-1.5 flex-1 min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
                             <span class="font-extrabold text-slate-800">#${historyData.length - index}</span>
                             <span>•</span>
                             <span>${item.time}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-amber-50 border border-amber-200/80 font-bold text-amber-800">${ctxLabel}</span>
+                            ${item.onlyFailed ? '<span class="px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 font-bold text-rose-700">실패복습</span>' : ''}
                         </div>
-                        <div class="flex flex-wrap gap-1 pt-0.5">${badgesHtml}</div>
+                        <div class="space-y-1.5">${groupsHtml}</div>
                     </div>
                     <button type="button" onclick="deleteHistoryItem(${item.id})" class="p-1.5 text-slate-400 hover:text-rose-600 shrink-0">
                         <i class="fa-solid fa-xmark text-sm"></i>
